@@ -12,7 +12,8 @@ Division of work (so scoring stays auditable):
   - The LLM only EXTRACTS SIGNALS from the conversation (urgency, decision power, ...)
   - PYTHON computes the score from weights your sales team edits in scoring_rules.xlsx
 
-Files (in the same data folder as leads.xlsx):
+Storage: Excel files (default) or DynamoDB when LED_STORAGE=dynamodb (see almacen_dynamo.py).
+Excel files (in the same data folder as leads.xlsx):
   scoring_rules.xlsx  (team edits)   sheets: Weights, DealSize, Thresholds
   lead_scores.xlsx    (analyst writes) sheet: LeadScores
   Scores live in their own file on purpose: the MCP server runs in another process and
@@ -33,6 +34,7 @@ from typing import Literal
 from openpyxl import Workbook, load_workbook
 from pydantic import BaseModel, Field
 
+import almacen_dynamo as ad
 from trazas import _texto
 
 logger = logging.getLogger("lead_analyst")
@@ -182,6 +184,13 @@ def asegurar_reglas() -> None:
 
 
 def cargar_reglas() -> dict:
+    if ad.activo():  # rules live in the pricing table (sheets Weights, DealSize, Thresholds)
+        weights, deal, thr = (ad.filas_hoja(h) for h in ("Weights", "DealSize", "Thresholds"))
+        if not (weights and deal and thr):
+            logger.warning("Scoring rules missing in DynamoDB; using defaults. "
+                           "Run cargar_dynamodb.py to load them.")
+            return reglas_por_defecto()
+        return _construir_reglas(weights, deal, thr)
     asegurar_reglas()
     wb = _cargar(_rutas()[0], data_only=True)
     return _construir_reglas(_filas(wb["Weights"]), _filas(wb["DealSize"]),
@@ -193,13 +202,17 @@ def cargar_reglas() -> dict:
 # ---------------------------------------------------------------------------
 def reunir_hechos(lead_id: str) -> dict:
     """What we KNOW about the lead from leads.xlsx (no LLM involved)."""
-    wb = _cargar(_srv().LEADS_FILE, data_only=True)
-    lead = next((r for r in _filas(wb["Leads"]) if r["lead_id"] == lead_id), None)
+    if ad.activo():
+        lead = ad.obtener_lead(lead_id)
+        todas_citas, cotizaciones = ad.listar_citas(lead_id), ad.listar_cotizaciones(lead_id)
+    else:
+        wb = _cargar(_srv().LEADS_FILE, data_only=True)
+        lead = next((r for r in _filas(wb["Leads"]) if r["lead_id"] == lead_id), None)
+        todas_citas = [r for r in _filas(wb["Appointments"]) if r["lead_id"] == lead_id]
+        cotizaciones = [r for r in _filas(wb["Quotations"]) if r["lead_id"] == lead_id]
     if not lead:
         raise ValueError(f"Unknown lead_id {lead_id}")
-    citas = [r for r in _filas(wb["Appointments"])
-             if r["lead_id"] == lead_id and r["status"] == "scheduled"]
-    cotizaciones = [r for r in _filas(wb["Quotations"]) if r["lead_id"] == lead_id]
+    citas = [r for r in todas_citas if r["status"] == "scheduled"]
 
     tipos = {c["type"] for c in citas}
     if "showroom_visit" in tipos:
@@ -322,6 +335,14 @@ def _abrir_scores():
 def guardar_resultado(res: dict) -> bool:
     """Upsert the row. Returns True if the sales team should be alerted now
     (HOT and not alerted before)."""
+    if ad.activo():
+        with _lock:
+            previo = (ad.obtener_score(res["lead_id"]) or {}).get("notified") or "no"
+            valores = {**res, "notified": previo, "reasons": " | ".join(res["reasons"]),
+                       "breakdown_json": json.dumps(res["breakdown"]),
+                       "llm_ok": "yes" if res["llm_ok"] else "no"}
+            ad.guardar_score({h: valores.get(h) for h in SCORE_HEADERS})
+        return res["priority"] == "HOT" and previo != "yes"
     with _lock:
         wb, ws, ruta = _abrir_scores()
         i_notif = SCORE_HEADERS.index("notified")
@@ -344,6 +365,9 @@ def guardar_resultado(res: dict) -> bool:
 
 
 def marcar_notificado(lead_id: str) -> None:
+    if ad.activo():
+        ad.marcar_notificado(lead_id)
+        return
     with _lock:
         wb, ws, ruta = _abrir_scores()
         i = SCORE_HEADERS.index("notified")
@@ -355,16 +379,19 @@ def marcar_notificado(lead_id: str) -> None:
 
 def leer_resultado(lead_id: str) -> dict | None:
     """Saved analysis of one lead (what the web demo shows), or None."""
-    ruta = _rutas()[1]
-    if not ruta.exists() or ruta.stat().st_size == 0:
-        return None
     try:
-        wb = _cargar(ruta, data_only=True)
-        if "LeadScores" not in wb.sheetnames:
-            return None
-        fila = next((f for f in _filas(wb["LeadScores"]) if f.get("lead_id") == lead_id), None)
+        if ad.activo():
+            fila = ad.obtener_score(lead_id)
+        else:
+            ruta = _rutas()[1]
+            if not ruta.exists() or ruta.stat().st_size == 0:
+                return None
+            wb = _cargar(ruta, data_only=True)
+            if "LeadScores" not in wb.sheetnames:
+                return None
+            fila = next((f for f in _filas(wb["LeadScores"]) if f.get("lead_id") == lead_id), None)
     except Exception:
-        logger.exception("Could not read lead_scores.xlsx")
+        logger.exception("Could not read the saved lead score")
         return None
     if not fila:
         return None
@@ -477,4 +504,4 @@ if __name__ == "__main__":
     print(json.dumps({k: v for k, v in resultado.items() if k != "breakdown"},
                      indent=2, ensure_ascii=False, default=str))
     print("breakdown:", resultado["breakdown"])
-    print("Saved in:", _rutas()[1])
+    print("Saved in:", "DynamoDB" if ad.activo() else _rutas()[1])

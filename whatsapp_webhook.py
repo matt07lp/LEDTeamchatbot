@@ -31,7 +31,7 @@ import logging
 import os
 from collections import OrderedDict
 from contextlib import asynccontextmanager
-from datetime import date
+from zona import hoy
 from pathlib import Path
 
 import httpx
@@ -79,9 +79,9 @@ async def _obtener_agente():
     if st.agente_fijo:  # injected agent (used by tests)
         return st.agente
     async with _build_lock:
-        if st.agente is None or st.agente_fecha != date.today():
+        if st.agente is None or st.agente_fecha != hoy():
             st.agente = await _crear_agente()
-            st.agente_fecha = date.today()
+            st.agente_fecha = hoy()
     return st.agente
 
 

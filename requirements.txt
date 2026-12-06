@@ -1,25 +1,31 @@
 # Servidor MCP + Excel
 mcp
 openpyxl
- 
+
 # Agente (LangChain) + variables de entorno
 python-dotenv
 langchain
 langchain-mcp-adapters
 langchain-google-genai   # Gemini
 langchain-ollama         # Ollama (local)
- 
-# Solo si usas FRAMEWORK = "llamaindex"
-# llama-index
-# llama-index-tools-mcp
-# llama-index-llms-google-genai
-# llama-index-llms-ollama
+langchain-aws            # Amazon Bedrock (ChatBedrockConverse)
 
-# Evaluation report (PDF)
-reportlab
+# AWS AgentCore Runtime + DynamoDB
+bedrock-agentcore
+boto3
+tzdata                   # time zone database (slim Linux images do not include it)
 
 # WhatsApp webhook + tests
 fastapi
 uvicorn
 httpx
 pytest
+
+# Evaluation report (PDF)
+reportlab
+
+# Solo si usas FRAMEWORK = "llamaindex"
+# llama-index
+# llama-index-tools-mcp
+# llama-index-llms-google-genai
+# llama-index-llms-ollama

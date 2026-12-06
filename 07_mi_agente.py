@@ -10,7 +10,7 @@ Correr con:
 """
 import asyncio
 import sys
-from datetime import date
+from zona import hoy
 from pathlib import Path
 
 from config import PYTHON, SERVIDOR_MCP, llm_langchain, llm_llamaindex
@@ -24,7 +24,7 @@ SERVIDORES = {
 }
 
 SYSTEM_PROMPT = f"""Eres el asistente virtual de una empresa que vende y renta pantallas LED.
-Hoy es {date.today().isoformat()}. Responde en el idioma del cliente, de forma amable y breve,
+Hoy es {hoy().isoformat()}. Responde en el idioma del cliente, de forma amable y breve,
 haciendo solo una o dos preguntas a la vez.
 
 FLUJO:
