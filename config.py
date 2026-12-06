@@ -9,6 +9,8 @@ Lee el archivo .env (misma carpeta) y expone:
 Proveedor gratuito elegido en .env con LLM_PROVIDER:
   "google" -> Gemini via Google AI Studio (API key gratuita)
   "ollama" -> modelo local con Ollama (sin internet, sin API key)
+  "bedrock" -> Amazon Bedrock (AWS). Usa credenciales de AWS, no API key.
+               En AgentCore Runtime las credenciales las da el rol IAM.
 """
 import os
 import sys
@@ -27,6 +29,10 @@ PROVEEDOR = os.getenv("LLM_PROVIDER", "google").strip().lower()
 GOOGLE_MODEL = os.getenv("GOOGLE_MODEL", "gemini-flash-latest")
 OLLAMA_MODEL = os.getenv("OLLAMA_MODEL", "qwen3:8b")
 OLLAMA_URL = os.getenv("OLLAMA_BASE_URL", "http://localhost:11434")
+# Bedrock: usa el ID del PERFIL DE INFERENCIA (ej. "us.anthropic.claude-...") y no el
+# del modelo base; asi lo exige Bedrock para la mayoria de los modelos actuales.
+BEDROCK_MODEL_ID = os.getenv("BEDROCK_MODEL_ID", "").strip()
+AWS_REGION = os.getenv("AWS_REGION") or os.getenv("AWS_DEFAULT_REGION") or "us-east-1"
 
 # Temperatura opcional. Si la dejas vacia se usa el valor por defecto del modelo
 # (recomendado para Gemini 3; para Ollama conviene algo bajo como 0).
@@ -45,7 +51,17 @@ def _verificar_google() -> str:
 
 
 def _proveedor_invalido():
-    raise ValueError(f"LLM_PROVIDER='{PROVEEDOR}' no valido. Usa 'google' u 'ollama'.")
+    raise ValueError(f"LLM_PROVIDER='{PROVEEDOR}' no valido. Usa 'google', 'ollama' o 'bedrock'.")
+
+
+def _verificar_bedrock(modelo: str | None) -> str:
+    mid = (modelo or BEDROCK_MODEL_ID).strip()
+    if not mid:
+        raise RuntimeError(
+            "Falta BEDROCK_MODEL_ID en .env (ID del perfil de inferencia, "
+            "ej. us.anthropic.claude-...). Lo ves en la consola de Bedrock > "
+            "Cross-region inference.")
+    return mid
 
 
 def llm_langchain(modelo: str | None = None):
@@ -59,11 +75,17 @@ def llm_langchain(modelo: str | None = None):
         from langchain_ollama import ChatOllama
         return ChatOllama(model=modelo or OLLAMA_MODEL, base_url=OLLAMA_URL,
                           **({"temperature": TEMPERATURA if TEMPERATURA is not None else 0}))
+    if PROVEEDOR == "bedrock":
+        from langchain_aws import ChatBedrockConverse
+        return ChatBedrockConverse(model=_verificar_bedrock(modelo),
+                                   region_name=AWS_REGION, **kwargs)
     _proveedor_invalido()
 
 
 def llm_llamaindex():
     """Modelo LLM para LlamaIndex."""
+    if PROVEEDOR == "bedrock":
+        raise NotImplementedError("Este proyecto usa LangChain en Bedrock (ChatBedrockConverse).")
     if PROVEEDOR == "google":
         from llama_index.llms.google_genai import GoogleGenAI
         return GoogleGenAI(model=GOOGLE_MODEL, api_key=_verificar_google())

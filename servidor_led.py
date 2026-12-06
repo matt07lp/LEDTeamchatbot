@@ -6,9 +6,10 @@ Tools:
   2. handle_purchase_request -> schedule call | showroom visit | send quotation
   3. handle_rental_request   -> dates + measurements + location -> quotation
 
-Storage (Excel):
-  data/leads.xlsx    -> sheets: Leads, Appointments, Quotations   (written by the bot)
-  data/pricing.xlsx  -> sheets: Purchase, Rental, Delivery, Settings (edited by your team)
+Storage (LED_STORAGE env var):
+  excel (default)  data/leads.xlsx    -> sheets: Leads, Appointments, Quotations (written by the bot)
+                   data/pricing.xlsx  -> sheets: Purchase, Rental, Delivery, Settings (edited by your team)
+  dynamodb         the same data in DynamoDB tables (see almacen_dynamo.py) - used in AWS
 
 Install:  pip install mcp openpyxl
 Run:      python servidor_led.py            (stdio)
@@ -31,11 +32,10 @@ except ImportError:
     from mcp.server.fastmcp import FastMCP as MCPServer  # SDK 1.x: misma clase, otro nombre
 from openpyxl import Workbook, load_workbook
 
-DATA_DIR = Path(os.getenv(
-    "LED_DATA_DIR",
-    "/Users/migueltorres/Documents/Documents - Miguel MacBook Pro/"
-    "Diplomado AI and LLM for FM/Modulo 4/Proyecto final",
-))
+import almacen_dynamo as ad
+from zona import ahora, hoy
+
+DATA_DIR = Path(os.getenv("LED_DATA_DIR", "./data"))
 LEADS_FILE = DATA_DIR / "leads.xlsx"
 PRICING_FILE = DATA_DIR / "pricing.xlsx"
 
@@ -109,6 +109,8 @@ def _completar_ajustes() -> None:
 
 
 def ensure_files() -> None:
+    if ad.activo():   # DynamoDB: tables and prices are loaded once with cargar_dynamodb.py
+        return
     DATA_DIR.mkdir(parents=True, exist_ok=True)
     if not LEADS_FILE.exists():
         wb = Workbook()
@@ -156,12 +158,67 @@ def _get_lead(wb, lead_id: str) -> Optional[dict]:
 
 
 def _settings() -> dict:
+    if ad.activo():
+        return ad.ajustes()
     wb = load_workbook(PRICING_FILE, data_only=True)
     return {r["key"]: r["value"] for r in _rows(wb, "Settings")}
 
 
+def _precios(hoja: str) -> list[dict]:
+    """Rows of a price sheet (Purchase, Rental, Delivery)."""
+    if ad.activo():
+        return ad.filas_hoja(hoja)
+    return _rows(load_workbook(PRICING_FILE, data_only=True), hoja)
+
+
+class _LibroExcel:
+    """Leads data in leads.xlsx. Nothing is written until save()."""
+    def __init__(self):
+        self.wb = load_workbook(LEADS_FILE)
+
+    def get_lead(self, lead_id):
+        return _get_lead(self.wb, lead_id)
+
+    def update_lead(self, lead_id, **fields):
+        _update_lead(self.wb, lead_id, **fields)
+
+    def append(self, sheet, data):
+        _append(self.wb, sheet, data)
+
+    def rows(self, sheet):
+        return _rows(self.wb, sheet)
+
+    def save(self):
+        self.wb.save(LEADS_FILE)
+
+
+class _LibroDynamo:
+    """Same interface on DynamoDB. Each write is applied immediately; save() is a no-op."""
+    def get_lead(self, lead_id):
+        return ad.obtener_lead(lead_id)
+
+    def update_lead(self, lead_id, **fields):
+        ad.actualizar_lead(lead_id, **{**fields, "updated_at": _now()})
+
+    def append(self, sheet, data):
+        {"Leads": ad.crear_lead, "Appointments": ad.agregar_cita,
+         "Quotations": ad.agregar_cotizacion}[sheet](data)
+
+    def rows(self, sheet):
+        if sheet == "Appointments":
+            return ad.listar_citas()
+        raise ValueError(f"rows({sheet}) is not supported in DynamoDB mode")
+
+    def save(self):
+        pass
+
+
+def _abrir():
+    return _LibroDynamo() if ad.activo() else _LibroExcel()
+
+
 def _now() -> str:
-    return datetime.now().isoformat(timespec="seconds")
+    return ahora().isoformat(timespec="seconds")
 
 
 def _to_time(v) -> time:
@@ -211,16 +268,16 @@ def _finalize_quote(wb, lead: dict, qtype: str, details: dict, subtotal: float) 
     s = _settings()
     tax = round(subtotal * float(s["tax_rate"]), 2)
     total = round(subtotal + tax, 2)
-    valid_until = (date.today() + timedelta(days=int(s["quote_valid_days"]))).isoformat()
+    valid_until = (hoy() + timedelta(days=int(s["quote_valid_days"]))).isoformat()
     quote_id = f"Q-{uuid.uuid4().hex[:6].upper()}"
     delivery = _deliver_quote(lead, quote_id, qtype, details, subtotal, tax, total,
                               s["currency"], valid_until)
-    _append(wb, "Quotations", {
+    wb.append("Quotations", {
         "quote_id": quote_id, "lead_id": lead["lead_id"], "type": qtype,
         "details_json": json.dumps(details), "subtotal": round(subtotal, 2),
         "tax": tax, "total": total, "currency": s["currency"],
         "valid_until": valid_until, "delivery_status": delivery})
-    _update_lead(wb, lead["lead_id"], status=f"{qtype}_quoted")
+    wb.update_lead(lead["lead_id"], status=f"{qtype}_quoted")
     return {"quote_id": quote_id, "subtotal": round(subtotal, 2), "tax": tax,
             "total": total, "currency": s["currency"], "valid_until": valid_until,
             "delivery_status": delivery,
@@ -285,15 +342,15 @@ def evaluate_request(intent: Literal["buy", "rent", "other"], confidence: float,
                 "next_step": "Ask ONE short question: does the customer want to buy or rent?"}
 
     stored = intent if intent != "other" else "unsupported"
-    wb = load_workbook(LEADS_FILE)
-    if lead_id and _get_lead(wb, lead_id):
-        _update_lead(wb, lead_id, intent=stored, summary=summary)
+    wb = _abrir()
+    if lead_id and wb.get_lead(lead_id):
+        wb.update_lead(lead_id, intent=stored, summary=summary)
     else:
         lead_id = f"L-{uuid.uuid4().hex[:8].upper()}"
-        _append(wb, "Leads", {"lead_id": lead_id, "created_at": _now(),
+        wb.append("Leads", {"lead_id": lead_id, "created_at": _now(),
                               "updated_at": _now(), "intent": stored,
                               "summary": summary, "status": "new"})
-    wb.save(LEADS_FILE)
+    wb.save()
 
     if stored == "unsupported":
         soporte = _contacto_soporte()
@@ -344,8 +401,8 @@ def handle_purchase_request(
         height_m: Screen height in meters (required for send_quotation).
         quantity: Number of screens.
     """
-    wb = load_workbook(LEADS_FILE)
-    lead = _get_lead(wb, lead_id)
+    wb = _abrir()
+    lead = wb.get_lead(lead_id)
     if not lead:
         return {"error": "Unknown lead_id. Call evaluate_request first."}
     if lead["intent"] != "buy":
@@ -354,7 +411,7 @@ def handle_purchase_request(
     if missing:
         return {"error": f"Missing contact fields: {missing}. Ask the customer."}
 
-    _update_lead(wb, lead_id, name=name, email=email, phone=phone, company=company)
+    wb.update_lead(lead_id, name=name, email=email, phone=phone, company=company)
     lead.update(name=name, email=email, phone=phone)
 
     # --- call / showroom ---
@@ -365,18 +422,18 @@ def handle_purchase_request(
             when = datetime.fromisoformat(preferred_datetime).replace(tzinfo=None)
         except ValueError:
             return {"error": "Invalid datetime. Use ISO 8601, e.g. 2026-10-20T15:00"}
-        if when <= datetime.now():
+        if when <= ahora():
             return {"error": "That time is in the past. Ask for another."}
         if action == "showroom_visit":
-            problem = _check_showroom_slot(when, _rows(wb, "Appointments"), _settings())
+            problem = _check_showroom_slot(when, wb.rows("Appointments"), _settings())
             if problem:
                 return {"error": problem + " Ask the customer for another time."}
         appt_id = f"A-{uuid.uuid4().hex[:6].upper()}"
-        _append(wb, "Appointments", {"appointment_id": appt_id, "lead_id": lead_id,
+        wb.append("Appointments", {"appointment_id": appt_id, "lead_id": lead_id,
                                      "type": action, "datetime": when.isoformat(),
                                      "status": "scheduled"})
-        _update_lead(wb, lead_id, status=f"{action}_booked")
-        wb.save(LEADS_FILE)
+        wb.update_lead(lead_id, status=f"{action}_booked")
+        wb.save()
         return {"status": "scheduled", "appointment_id": appt_id, "type": action,
                 "when": when.isoformat(),
                 "next_step": "Confirm the appointment details to the customer."}
@@ -385,7 +442,7 @@ def handle_purchase_request(
     if not screen_type or width_m <= 0 or height_m <= 0 or quantity < 1:
         return {"error": "For a quotation I need screen_type, width_m, height_m and "
                          "quantity. Ask the customer."}
-    products = [p for p in _rows(load_workbook(PRICING_FILE, data_only=True), "Purchase")
+    products = [p for p in _precios("Purchase")
                 if p["screen_type"] == screen_type]
     if pixel_pitch_mm is None:
         return {"error": "pixel_pitch_mm is required. Offer these options.",
@@ -404,7 +461,7 @@ def handle_purchase_request(
                "quantity": quantity, "total_area_m2": area,
                "price_per_m2": product["price_per_m2"]}
     result = _finalize_quote(wb, lead, "purchase", details, subtotal)
-    wb.save(LEADS_FILE)
+    wb.save()
     return {"status": "quotation_created", **result}
 
 
@@ -432,8 +489,8 @@ def handle_rental_request(
         height_m: Screen height in meters.
         quantity: Number of screens.
     """
-    wb = load_workbook(LEADS_FILE)
-    lead = _get_lead(wb, lead_id)
+    wb = _abrir()
+    lead = wb.get_lead(lead_id)
     if not lead:
         return {"error": "Unknown lead_id. Call evaluate_request first."}
     if lead["intent"] != "rent":
@@ -445,18 +502,17 @@ def handle_rental_request(
         start, end = date.fromisoformat(start_date), date.fromisoformat(end_date)
     except ValueError:
         return {"error": "Dates must be YYYY-MM-DD. Ask the customer to clarify."}
-    if start < date.today():
+    if start < hoy():
         return {"error": "The start date is in the past."}
     if end < start:
         return {"error": "The end date is before the start date."}
     if width_m <= 0 or height_m <= 0 or quantity < 1:
         return {"error": "Dimensions and quantity must be positive."}
 
-    pricing = load_workbook(PRICING_FILE, data_only=True)
-    rate = next((r for r in _rows(pricing, "Rental") if r["screen_type"] == screen_type), None)
+    rate = next((r for r in _precios("Rental") if r["screen_type"] == screen_type), None)
     if not rate:
         return {"error": f"No rental rate configured for '{screen_type}'."}
-    delivery_rows = _rows(pricing, "Delivery")
+    delivery_rows = _precios("Delivery")
     fee_row = (next((d for d in delivery_rows
                      if str(d["city"]).lower() in location.lower()
                      and d["city"] != "DEFAULT"), None)
@@ -473,10 +529,10 @@ def handle_rental_request(
                "total_area_m2": area, "rental_cost": round(rental_cost, 2),
                "delivery_fee": float(fee_row["fee"])}
 
-    _update_lead(wb, lead_id, name=name, email=email, phone=phone, company=company)
+    wb.update_lead(lead_id, name=name, email=email, phone=phone, company=company)
     lead.update(name=name, email=email, phone=phone)
     result = _finalize_quote(wb, lead, "rental", details, subtotal)
-    wb.save(LEADS_FILE)
+    wb.save()
     return {"status": "quotation_created", **result}
 
 
@@ -486,7 +542,7 @@ def handle_rental_request(
 def sales_assistant() -> str:
     """System instructions for the LED screens sales/rental assistant."""
     return f"""You are the virtual assistant of a company that sells and rents LED screens.
-Today is {date.today().isoformat()}.
+Today is {hoy().isoformat()}.
 
 - Be friendly and concise. Ask one or two questions at a time.
 - First find out if the customer wants to BUY or RENT, then call evaluate_request.

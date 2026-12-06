@@ -1,0 +1,15 @@
+# Agrega estas lineas a tu .env para usar Bedrock
+LLM_PROVIDER=bedrock
+BEDROCK_MODEL_ID=us.anthropic.REEMPLAZA-CON-TU-PERFIL-DE-INFERENCIA
+AWS_REGION=us-east-1
+# Local: usa tu perfil de AWS CLI (en AgentCore Runtime las credenciales las da el rol IAM)
+# AWS_PROFILE=tu-perfil
+# Opcional: otro modelo solo para el Lead Analyst
+# ANALYST_MODEL=us.anthropic.OTRO-PERFIL
+
+# --- Paso 3: almacenamiento en DynamoDB ---
+LED_STORAGE=dynamodb          # "excel" (por defecto) o "dynamodb"
+LED_TABLE_PREFIX=led_         # tablas: led_leads, led_appointments, led_quotations, led_scores, led_pricing
+LED_TZ=America/Mexico_City    # zona horaria del negocio (el contenedor corre en UTC)
+# Solo para pruebas con DynamoDB Local:
+# DYNAMODB_ENDPOINT=http://localhost:8000
