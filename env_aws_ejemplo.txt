@@ -17,3 +17,8 @@ LED_TZ=America/Mexico_City    # zona horaria del negocio (el contenedor corre en
 # --- Paso 4: herramientas en Lambda detras de AgentCore Gateway ---
 # Lo imprime desplegar_gateway.py al terminar. Mientras no lo pongas, el agente usa el servidor MCP local.
 # GATEWAY_URL=https://led-gateway-xxxxxxxxxx.gateway.bedrock-agentcore.us-east-1.amazonaws.com/mcp
+
+# --- Paso 5: memoria y trazas ---
+# La memoria usa DynamoDB automaticamente cuando LED_STORAGE=dynamodb (tabla led_conversations).
+CONVERSATION_TTL_DAYS=7        # dias que se guarda una conversacion despues del ultimo mensaje
+# CONVERSATIONS_STORE=memory   # fuerza la memoria en el proceso (solo pruebas)

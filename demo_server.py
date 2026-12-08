@@ -115,7 +115,7 @@ async def puntaje(session_id: str):
 @app.post("/api/reset")
 async def reiniciar(body: ResetIn):
     sid = _validar(body.session_id)
-    wh.store.datos.pop(_usuario(sid), None)
+    wh.store.borrar(_usuario(sid))
     app.state.web_sesiones.pop(sid, None)
     return {"status": "ok"}
 

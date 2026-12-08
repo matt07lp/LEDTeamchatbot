@@ -31,6 +31,7 @@ import logging
 import os
 from collections import OrderedDict
 from contextlib import asynccontextmanager
+import almacen_dynamo as ad
 from zona import hoy
 from pathlib import Path
 
@@ -145,11 +146,36 @@ class Conversaciones:
             except Exception:
                 logger.exception("Could not load saved conversations; starting empty")
 
+    @staticmethod
+    def _en_dynamodb() -> bool:
+        """With LED_STORAGE=dynamodb the history lives in the led_conversations table, so any
+        Runtime instance (or a restart) continues the conversation. CONVERSATIONS_STORE=memory
+        forces the in-process dictionary."""
+        return ad.activo() and os.getenv("CONVERSATIONS_STORE", "dynamodb").lower() != "memory"
+
     def get(self, usuario: str) -> list:
+        if self._en_dynamodb():
+            from langchain_core.messages import messages_from_dict
+            crudo = ad.obtener_conversacion(usuario)
+            return messages_from_dict(json.loads(crudo)) if crudo else []
         self._cargar()
         return list(self.datos.get(usuario, []))
 
+    def borrar(self, usuario: str) -> None:
+        self.datos.pop(usuario, None)
+        if self._en_dynamodb():
+            ad.borrar_conversacion(usuario)
+
     def set(self, usuario: str, mensajes: list) -> None:
+        if self._en_dynamodb():
+            from langchain_core.messages import messages_to_dict
+            try:
+                ad.guardar_conversacion(
+                    usuario, json.dumps(messages_to_dict(mensajes), default=str),
+                    int(os.getenv("CONVERSATION_TTL_DAYS", "7")))
+            except Exception:
+                logger.exception("Could not save the conversation of %s", usuario)
+            return
         self.datos[usuario] = mensajes
         ruta = self._ruta()
         if ruta:
@@ -246,11 +272,11 @@ async def ejecutar_turno(usuario: str, texto: str) -> dict:
     async with _lock_de(usuario):  # one message at a time per customer
         try:
             agente = await _obtener_agente()
-            historial = store.get(usuario)
+            historial = await asyncio.to_thread(store.get, usuario)
             r = await agente.ainvoke(
                 {"messages": historial + [{"role": "user", "content": texto}]})
             mensajes = r["messages"]
-            store.set(usuario, _recortar(mensajes))
+            await asyncio.to_thread(store.set, usuario, _recortar(mensajes))
             respuesta = _texto(mensajes[-1].content).strip() or MSG_VACIO
             nuevos = mensajes[len(historial) + 1:]   # messages created in THIS turn
             evento = hubo_evento_accionable(nuevos)

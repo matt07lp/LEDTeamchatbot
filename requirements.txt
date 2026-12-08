@@ -29,3 +29,7 @@ reportlab
 # llama-index-tools-mcp
 # llama-index-llms-google-genai
 # llama-index-llms-ollama
+
+# Traces in CloudWatch (AgentCore Observability / GenAI dashboard)
+aws-opentelemetry-distro>=0.18.0
+opentelemetry-instrumentation-langchain
