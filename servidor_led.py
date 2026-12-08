@@ -29,8 +29,20 @@ from typing import Literal, Optional
 try:
     from mcp.server.mcpserver import MCPServer          # SDK nuevo (formato del profesor)
 except ImportError:
-    from mcp.server.fastmcp import FastMCP as MCPServer  # SDK 1.x: misma clase, otro nombre
-from openpyxl import Workbook, load_workbook
+    try:
+        from mcp.server.fastmcp import FastMCP as MCPServer  # SDK 1.x: misma clase, otro nombre
+    except ImportError:
+        # AWS Lambda: the tools run behind AgentCore Gateway, so the mcp package is not needed.
+        # This stand-in keeps the @servidor.tool() decorators working (they return the function).
+        class MCPServer:
+            def __init__(self, *a, **k): pass
+            def tool(self, *a, **k): return lambda fn: fn
+            def prompt(self, *a, **k): return lambda fn: fn
+            def run(self, *a, **k): raise SystemExit("Install the mcp package to run the MCP server.")
+try:
+    from openpyxl import Workbook, load_workbook
+except ImportError:  # Lambda (DynamoDB mode) does not use Excel
+    Workbook = load_workbook = None
 
 import almacen_dynamo as ad
 from zona import ahora, hoy

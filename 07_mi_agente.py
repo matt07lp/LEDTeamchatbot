@@ -13,7 +13,7 @@ import sys
 from zona import hoy
 from pathlib import Path
 
-from config import PYTHON, SERVIDOR_MCP, llm_langchain, llm_llamaindex
+from config import PYTHON, SERVIDOR_MCP, conexiones_mcp, llm_langchain, llm_llamaindex
 from trazas import ejecutar_con_traza_llamaindex, imprimir_traza_langchain
 
 FRAMEWORK = "langchain"
@@ -69,10 +69,7 @@ PREGUNTAS = [
 async def con_langchain():
     from langchain.agents import create_agent
     from langchain_mcp_adapters.client import MultiServerMCPClient
-    cliente = MultiServerMCPClient({
-        nombre: {"command": PYTHON, "args": [ruta], "transport": "stdio"}
-        for nombre, ruta in SERVIDORES.items()
-    })
+    cliente = MultiServerMCPClient(conexiones_mcp(SERVIDORES))
     agente = create_agent(model=llm_langchain(), tools=await cliente.get_tools(),
                           system_prompt=SYSTEM_PROMPT)
     for p in PREGUNTAS:
@@ -85,10 +82,7 @@ async def chat_langchain():
     """Conversacion de varios turnos: el agente recuerda lo que ya se dijo."""
     from langchain.agents import create_agent
     from langchain_mcp_adapters.client import MultiServerMCPClient
-    cliente = MultiServerMCPClient({
-        nombre: {"command": PYTHON, "args": [ruta], "transport": "stdio"}
-        for nombre, ruta in SERVIDORES.items()
-    })
+    cliente = MultiServerMCPClient(conexiones_mcp(SERVIDORES))
     agente = create_agent(model=llm_langchain(), tools=await cliente.get_tools(),
                           system_prompt=SYSTEM_PROMPT)
     historial = []

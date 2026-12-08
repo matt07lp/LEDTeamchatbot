@@ -13,3 +13,7 @@ LED_TABLE_PREFIX=led_         # tablas: led_leads, led_appointments, led_quotati
 LED_TZ=America/Mexico_City    # zona horaria del negocio (el contenedor corre en UTC)
 # Solo para pruebas con DynamoDB Local:
 # DYNAMODB_ENDPOINT=http://localhost:8000
+
+# --- Paso 4: herramientas en Lambda detras de AgentCore Gateway ---
+# Lo imprime desplegar_gateway.py al terminar. Mientras no lo pongas, el agente usa el servidor MCP local.
+# GATEWAY_URL=https://led-gateway-xxxxxxxxxx.gateway.bedrock-agentcore.us-east-1.amazonaws.com/mcp

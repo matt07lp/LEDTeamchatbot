@@ -82,6 +82,21 @@ def llm_langchain(modelo: str | None = None):
     _proveedor_invalido()
 
 
+GATEWAY_URL = os.getenv("GATEWAY_URL", "").strip()
+
+
+def conexiones_mcp(servidores: dict[str, str]) -> dict:
+    """Connections for MultiServerMCPClient.
+    - GATEWAY_URL set  -> the tools live in AWS (AgentCore Gateway -> Lambda), calls are SigV4-signed.
+    - otherwise        -> local MCP servers launched as subprocesses (stdio), as before."""
+    if GATEWAY_URL:
+        from gateway_auth import FirmaSigV4
+        return {"gateway": {"transport": "streamable_http", "url": GATEWAY_URL,
+                            "auth": FirmaSigV4(AWS_REGION)}}
+    return {nombre: {"command": PYTHON, "args": [ruta], "transport": "stdio"}
+            for nombre, ruta in servidores.items()}
+
+
 def llm_llamaindex():
     """Modelo LLM para LlamaIndex."""
     if PROVEEDOR == "bedrock":
