@@ -1,0 +1,60 @@
+[
+  {
+    "name": "evaluate_request",
+    "description": "Classify the customer's request. Call this FIRST, once the intent is clear. Only 'buy' and 'rent' of LED screens are supported; use 'other' for anything else. Returns a lead_id that MUST be passed to the other tools.",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "intent": {"type": "string", "description": "One of: buy, rent, other (unsupported)."},
+        "confidence": {"type": "number", "description": "0.0-1.0 certainty about the intent."},
+        "summary": {"type": "string", "description": "One-line summary of what the customer asked."},
+        "lead_id": {"type": "string", "description": "Pass the existing lead_id only if the intent is being corrected."}
+      },
+      "required": ["intent", "confidence", "summary"]
+    }
+  },
+  {
+    "name": "handle_purchase_request",
+    "description": "For BUY leads only. Schedule a call, schedule a showroom visit, or send a quotation. Requires lead_id plus the customer's name, email and phone. Never invent prices.",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "lead_id": {"type": "string", "description": "From evaluate_request."},
+        "action": {"type": "string", "description": "One of: schedule_call, showroom_visit, send_quotation."},
+        "name": {"type": "string", "description": "Customer name."},
+        "email": {"type": "string", "description": "Customer email."},
+        "phone": {"type": "string", "description": "Customer phone."},
+        "company": {"type": "string", "description": "Customer company (optional)."},
+        "preferred_datetime": {"type": "string", "description": "ISO 8601, e.g. 2026-10-20T15:00. Required for schedule_call and showroom_visit."},
+        "screen_type": {"type": "string", "description": "indoor or outdoor (required for send_quotation)."},
+        "pixel_pitch_mm": {"type": "number", "description": "e.g. 2.5, 3, 4, 5, 6, 10 (required for send_quotation)."},
+        "width_m": {"type": "number", "description": "Screen width in meters (required for send_quotation)."},
+        "height_m": {"type": "number", "description": "Screen height in meters (required for send_quotation)."},
+        "quantity": {"type": "integer", "description": "Number of screens."}
+      },
+      "required": ["lead_id", "action", "name", "email", "phone"]
+    }
+  },
+  {
+    "name": "handle_rental_request",
+    "description": "For RENT leads only. Needs rental dates, screen measurements in meters, indoor or outdoor, event location, and contact info. Creates and sends a rental quotation.",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "lead_id": {"type": "string", "description": "From evaluate_request."},
+        "start_date": {"type": "string", "description": "First rental day, YYYY-MM-DD."},
+        "end_date": {"type": "string", "description": "Last rental day, YYYY-MM-DD (same as start for a 1-day rental)."},
+        "location": {"type": "string", "description": "City and venue of the event."},
+        "screen_type": {"type": "string", "description": "indoor or outdoor."},
+        "width_m": {"type": "number", "description": "Screen width in meters."},
+        "height_m": {"type": "number", "description": "Screen height in meters."},
+        "name": {"type": "string", "description": "Customer name."},
+        "email": {"type": "string", "description": "Customer email."},
+        "phone": {"type": "string", "description": "Customer phone."},
+        "company": {"type": "string", "description": "Customer company (optional)."},
+        "quantity": {"type": "integer", "description": "Number of screens."}
+      },
+      "required": ["lead_id", "start_date", "end_date", "location", "screen_type", "width_m", "height_m", "name", "email", "phone"]
+    }
+  }
+]

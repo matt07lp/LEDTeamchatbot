@@ -62,14 +62,11 @@ MSG_VACIO = "Disculpa, no pude procesar tu mensaje. ¿Puedes repetirlo?"
 async def _crear_agente():
     from langchain.agents import create_agent
     from langchain_mcp_adapters.client import MultiServerMCPClient
-    from config import PYTHON, llm_langchain
+    from config import conexiones_mcp, llm_langchain
 
     # Reuse the prompt and server list from 07_mi_agente.py (reload = fresh date)
     mod = importlib.reload(importlib.import_module("07_mi_agente"))
-    cliente = MultiServerMCPClient({
-        nombre: {"command": PYTHON, "args": [ruta], "transport": "stdio"}
-        for nombre, ruta in mod.SERVIDORES.items()
-    })
+    cliente = MultiServerMCPClient(conexiones_mcp(mod.SERVIDORES))
     return create_agent(model=llm_langchain(), tools=await cliente.get_tools(),
                         system_prompt=mod.SYSTEM_PROMPT)
 
