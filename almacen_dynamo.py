@@ -8,6 +8,7 @@ Tables (names = LED_TABLE_PREFIX + name, default prefix "led_"):
   led_appointments   PK lead_id, SK appointment_id
   led_quotations     PK lead_id, SK quote_id
   led_scores         PK lead_id                      (Lead Analyst results)
+  led_conversations  PK session_id                    (chat history per customer, expires with TTL)
   led_pricing        PK sheet, SK row_id             (price lists, Settings AND scoring rules:
                                                       sheets Purchase, Rental, Delivery, Settings,
                                                       Weights, DealSize, Thresholds)
@@ -36,6 +37,7 @@ TABLAS = {  # name -> (partition key, sort key)
     "quotations": ("lead_id", "quote_id"),
     "scores": ("lead_id", None),
     "pricing": ("sheet", "row_id"),
+    "conversations": ("session_id", None),
 }
 _recurso = None  # tests inject a fake here
 
@@ -174,6 +176,25 @@ def marcar_notificado(lead_id: str) -> None:
         ExpressionAttributeValues={":y": "yes"})
 
 
+# --- conversation memory ---------------------------------------------------------------------
+def obtener_conversacion(session_id: str) -> str | None:
+    """The saved history as a JSON string (see Conversaciones in whatsapp_webhook.py)."""
+    r = _t("conversations").get_item(Key={"session_id": session_id})
+    return r["Item"]["messages"] if r.get("Item") else None
+
+
+def guardar_conversacion(session_id: str, mensajes_json: str, dias: int = 7) -> None:
+    """Upsert. DynamoDB deletes the item by itself `dias` days after the last message (TTL)."""
+    import time
+    _t("conversations").put_item(Item={
+        "session_id": session_id, "messages": mensajes_json,
+        "ttl": int(time.time()) + dias * 86400})
+
+
+def borrar_conversacion(session_id: str) -> None:
+    _t("conversations").delete_item(Key={"session_id": session_id})
+
+
 # --- table creation (cargar_dynamodb.py / tests with DynamoDB Local) -------------------------
 def crear_tablas() -> list[str]:
     db, creadas = _db(), []
@@ -191,4 +212,11 @@ def crear_tablas() -> list[str]:
                         BillingMode="PAY_PER_REQUEST")
         db.Table(nombre).wait_until_exists()
         creadas.append(nombre)
+    try:  # automatic expiry of old conversations (attribute "ttl")
+        db.meta.client.update_time_to_live(
+            TableName=nombre_tabla("conversations"),
+            TimeToLiveSpecification={"Enabled": True, "AttributeName": "ttl"})
+    except Exception as e:  # already enabled, or DynamoDB Local without TTL support
+        if "already" not in str(e).lower() and "TimeToLive" not in str(e):
+            raise
     return creadas

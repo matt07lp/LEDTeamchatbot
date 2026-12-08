@@ -19,15 +19,19 @@ Deploy (as in Clase 9): agentcore configure -e agentcore_app.py  ->  agentcore l
 Payload:   {"prompt": "<customer text>", "session_id": "<optional customer id>"}
 Response:  {"reply", "lead_id", "event", "analysis": {...} | null, "tools": [...]}
 
-Known limits of this step (solved in later steps):
-  - Conversation memory is in-process (one Runtime session = one microVM). Step 5 moves it
-    to AgentCore Memory / DynamoDB.
-  - The MCP tools still start as a local subprocess and write Excel files inside the
-    container (ephemeral). Steps 3-4 move data to DynamoDB and the tools to Lambda/Gateway.
-  - The sales-team alert is returned in the response, not sent. WhatsApp sending stays
-    in whatsapp_webhook.py until that channel is connected.
+Memory:  with LED_STORAGE=dynamodb the chat history of each session_id is stored in the
+         led_conversations table (expires after CONVERSATION_TTL_DAYS), so it survives restarts.
+Traces:  every turn writes ONE JSON log line (event "turn") with session, lead, tools, latency and
+         score, and adds the same fields as attributes to the OpenTelemetry span when
+         `opentelemetry-instrument` is active (AgentCore Runtime does this automatically).
+         See observabilidad.md.
+
+Not done here: the sales-team alert is returned in the response, not sent. WhatsApp sending
+stays in whatsapp_webhook.py until that channel is connected.
 """
+import json
 import logging
+import time
 
 import whatsapp_webhook as wh
 from lead_analyst import analizar_lead, construir_transcripcion
@@ -36,14 +40,43 @@ from trazas import traza_para_web
 logger = logging.getLogger("agentcore")
 
 
+def _registrar_turno(usuario: str, resultado: dict, inicio: float) -> None:
+    """One structured log line + OpenTelemetry span attributes for this turn.
+    No customer text or contact data is logged: only ids, tool names and numbers."""
+    analisis = resultado.get("analysis") or {}
+    datos = {
+        "event": "turn",
+        "session_id": usuario,
+        "lead_id": resultado.get("lead_id"),
+        "actionable_event": resultado.get("event"),
+        "tools": [t.get("tool") for t in resultado.get("tools", [])],
+        "score": analisis.get("score"),
+        "priority": analisis.get("priority"),
+        "latency_ms": int((time.monotonic() - inicio) * 1000),
+        "error": bool(resultado.get("error")),
+    }
+    logger.info(json.dumps(datos))
+    try:  # no-op if OpenTelemetry is not installed / not active
+        from opentelemetry import trace
+        span = trace.get_current_span()
+        for k, v in datos.items():
+            if v is not None and k != "event":
+                span.set_attribute(f"led.{k}", ",".join(v) if isinstance(v, list) else v)
+    except Exception:
+        pass
+
+
 async def procesar_invocacion(payload: dict, session_id: str | None = None) -> dict:
     """Pure async function (no AgentCore import) so it can be tested without AWS."""
+    inicio = time.monotonic()
     texto = str((payload or {}).get("prompt") or (payload or {}).get("message") or "").strip()
     if not texto:
         return {"error": "Missing 'prompt' in the payload."}
     usuario = str(payload.get("session_id") or session_id or "anonymous")
 
     turno = await wh.ejecutar_turno(usuario, texto)
+    if turno["respuesta"] == wh.MSG_ERROR:
+        logger.error("Agent turn failed for session %s", usuario)
     resultado = {
         "reply": turno["respuesta"],
         "lead_id": turno["lead_id"],
@@ -59,6 +92,7 @@ async def procesar_invocacion(payload: dict, session_id: str | None = None) -> d
                 turno["lead_id"], construir_transcripcion(turno["mensajes"]))
         except Exception:
             logger.exception("Lead analysis failed for %s", turno["lead_id"])
+    _registrar_turno(usuario, {**resultado, "error": turno["respuesta"] == wh.MSG_ERROR}, inicio)
     return resultado
 
 
