@@ -15,7 +15,7 @@ AQUI = Path(__file__).parent
 DESTINO = AQUI / "deploy_agente"
 
 ARCHIVOS = ["agentcore_app.py", "whatsapp_webhook.py", "lead_analyst.py", "trazas.py", "config.py",
-            "zona.py", "almacen_dynamo.py", "gateway_auth.py", "07_mi_agente.py", "servidor_led.py"]
+            "zona.py", "almacen_dynamo.py", "gateway_auth.py", "07_mi_agente.py", "servidor_led.py", "uso.py"]
 
 REQUIREMENTS = """\
 bedrock-agentcore
@@ -35,13 +35,18 @@ opentelemetry-instrumentation-langchain
 
 # Variables copied from your .env to the Runtime (never secrets like WhatsApp tokens).
 VARIABLES = ["LLM_PROVIDER", "BEDROCK_MODEL_ID", "ANALYST_MODEL", "AWS_REGION", "LED_STORAGE",
-             "LED_TABLE_PREFIX", "LED_TZ", "GATEWAY_URL", "CONVERSATION_TTL_DAYS"]
+             "LED_TABLE_PREFIX", "LED_TZ", "GATEWAY_URL", "CONVERSATION_TTL_DAYS",
+             "BEDROCK_GUARDRAIL_ID", "BEDROCK_GUARDRAIL_VERSION"]
 FIJAS = {"LLM_PROVIDER": "bedrock", "LED_STORAGE": "dynamodb"}
 
 
 def construir(destino: Path = DESTINO, origen: Path = AQUI) -> list[str]:
-    shutil.rmtree(destino, ignore_errors=True)
-    destino.mkdir(parents=True)
+    # Keep what `agentcore configure` created (.bedrock_agentcore.yaml, .bedrock_agentcore/, Dockerfile):
+    # deleting it would lose the link with the deployed agent. Only OUR files are replaced.
+    destino.mkdir(parents=True, exist_ok=True)
+    for viejo in destino.iterdir():
+        if viejo.is_file() and (viejo.name in ARCHIVOS or viejo.name == "requirements.txt"):
+            viejo.unlink()
     for nombre in ARCHIVOS:
         shutil.copy(origen / nombre, destino / nombre)
     (destino / "requirements.txt").write_text(REQUIREMENTS)

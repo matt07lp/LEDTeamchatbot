@@ -33,6 +33,8 @@ def politica(region: str, cuenta: str, prefijo: str = "led_", gateway_arn: str |
          "Action": ["bedrock:InvokeModel", "bedrock:InvokeModelWithResponseStream"],
          "Resource": ["arn:aws:bedrock:*::foundation-model/*",
                       f"arn:aws:bedrock:*:{cuenta}:inference-profile/*"]},
+        {"Sid": "BedrockGuardrail", "Effect": "Allow", "Action": "bedrock:ApplyGuardrail",
+         "Resource": f"arn:aws:bedrock:{region}:{cuenta}:guardrail/*"},
     ]}
 
 

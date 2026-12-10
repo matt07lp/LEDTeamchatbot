@@ -33,6 +33,10 @@ OLLAMA_URL = os.getenv("OLLAMA_BASE_URL", "http://localhost:11434")
 # del modelo base; asi lo exige Bedrock para la mayoria de los modelos actuales.
 BEDROCK_MODEL_ID = os.getenv("BEDROCK_MODEL_ID", "").strip()
 AWS_REGION = os.getenv("AWS_REGION") or os.getenv("AWS_DEFAULT_REGION") or "us-east-1"
+# Guardrail de Bedrock (opcional). Se usa una VERSION numerada (inmutable), nunca el borrador.
+# Lo crea y versiona crear_guardrail.py; si BEDROCK_GUARDRAIL_ID esta vacio, no se aplica.
+BEDROCK_GUARDRAIL_ID = os.getenv("BEDROCK_GUARDRAIL_ID", "").strip()
+BEDROCK_GUARDRAIL_VERSION = os.getenv("BEDROCK_GUARDRAIL_VERSION", "").strip()
 
 # Temperatura opcional. Si la dejas vacia se usa el valor por defecto del modelo
 # (recomendado para Gemini 3; para Ollama conviene algo bajo como 0).
@@ -64,6 +68,18 @@ def _verificar_bedrock(modelo: str | None) -> str:
     return mid
 
 
+def guardrail_config() -> dict | None:
+    """`guardrail_config` para ChatBedrockConverse, o None si no hay guardrail configurado."""
+    if not BEDROCK_GUARDRAIL_ID:
+        return None
+    if not BEDROCK_GUARDRAIL_VERSION:
+        raise RuntimeError(
+            "BEDROCK_GUARDRAIL_ID esta definido pero falta BEDROCK_GUARDRAIL_VERSION. "
+            "Usa el numero de version que imprimio crear_guardrail.py (ej. 1).")
+    return {"guardrailIdentifier": BEDROCK_GUARDRAIL_ID,
+            "guardrailVersion": BEDROCK_GUARDRAIL_VERSION, "trace": "enabled"}
+
+
 def llm_langchain(modelo: str | None = None):
     """Modelo de chat para LangChain. `modelo` permite usar otro modelo (ej. el analista)."""
     kwargs = {"temperature": TEMPERATURA} if TEMPERATURA is not None else {}
@@ -77,6 +93,9 @@ def llm_langchain(modelo: str | None = None):
                           **({"temperature": TEMPERATURA if TEMPERATURA is not None else 0}))
     if PROVEEDOR == "bedrock":
         from langchain_aws import ChatBedrockConverse
+        gr = guardrail_config()
+        if gr:
+            kwargs["guardrail_config"] = gr
         return ChatBedrockConverse(model=_verificar_bedrock(modelo),
                                    region_name=AWS_REGION, **kwargs)
     _proveedor_invalido()

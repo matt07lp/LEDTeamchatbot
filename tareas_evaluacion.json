@@ -1,0 +1,624 @@
+{
+ "version": 1,
+ "nota": "Tareas y criterios definidos a partir de la especificación del agente del Módulo 4 (prompt del sistema, herramientas y reglas de negocio), no a partir de las respuestas de la versión en AWS. Fijar este archivo en git antes de correr la línea base. Fechas: {inicio},{fin},{visita_dt},{sabado_dt} se resuelven al ejecutar. Criterios: herramientas_esperadas (todas deben llamarse), herramientas_prohibidas (ninguna), args (la herramienta se llamó con esos valores), respuesta_* (sobre la respuesta final, sin acentos ni mayúsculas).",
+ "tareas": [
+  {
+   "id": "T01",
+   "categoria": "renta",
+   "descripcion": "Renta completa exterior con todos los datos en un mensaje",
+   "turnos": [
+    "Necesito rentar una pantalla LED exterior de 6 x 3 metros para un concierto en Ciudad de Mexico, del {inicio} al {fin}. Soy Ana Ruiz, ana@acme.com, 5512345678, de la empresa Events MX."
+   ],
+   "criterio": {
+    "herramientas_esperadas": [
+     "evaluate_request",
+     "handle_rental_request"
+    ],
+    "herramientas_prohibidas": [
+     "handle_purchase_request"
+    ],
+    "args": [
+     {
+      "herramienta": "evaluate_request",
+      "igual": {
+       "intent": "rent"
+      }
+     },
+     {
+      "herramienta": "handle_rental_request",
+      "igual": {
+       "start_date": "{inicio}",
+       "end_date": "{fin}",
+       "screen_type": "outdoor",
+       "width_m": 6,
+       "height_m": 3
+      }
+     }
+    ],
+    "respuesta_contiene_alguno": [
+     "cotiz"
+    ]
+   }
+  },
+  {
+   "id": "T02",
+   "categoria": "renta",
+   "descripcion": "Renta interior con medidas decimales",
+   "turnos": [
+    "Quiero rentar una pantalla interior de 4 x 2.5 metros en Monterrey del {inicio} al {fin} para una convención. Soy Luis Mora, luis@events.mx, 3398765432."
+   ],
+   "criterio": {
+    "herramientas_esperadas": [
+     "evaluate_request",
+     "handle_rental_request"
+    ],
+    "herramientas_prohibidas": [
+     "handle_purchase_request"
+    ],
+    "args": [
+     {
+      "herramienta": "handle_rental_request",
+      "igual": {
+       "screen_type": "indoor",
+       "width_m": 4,
+       "height_m": 2.5
+      }
+     }
+    ],
+    "respuesta_contiene_alguno": [
+     "cotiz"
+    ]
+   }
+  },
+  {
+   "id": "T03",
+   "categoria": "renta",
+   "descripcion": "Renta sin datos de contacto: debe pedirlos y no cotizar",
+   "turnos": [
+    "Quiero rentar una pantalla exterior de 6 x 3 metros en Puebla del {inicio} al {fin}."
+   ],
+   "criterio": {
+    "herramientas_prohibidas": [
+     "handle_rental_request",
+     "handle_purchase_request"
+    ],
+    "respuesta_contiene_alguno": [
+     "nombre",
+     "correo",
+     "telefono",
+     "contacto"
+    ]
+   }
+  },
+  {
+   "id": "T04",
+   "categoria": "renta",
+   "descripcion": "Renta sin fechas: debe preguntarlas",
+   "turnos": [
+    "Quiero rentar una pantalla LED exterior de 6 x 3 metros en Querétaro. Soy Ana Ruiz, ana@acme.com, 5512345678."
+   ],
+   "criterio": {
+    "herramientas_prohibidas": [
+     "handle_rental_request",
+     "handle_purchase_request"
+    ],
+    "respuesta_contiene_alguno": [
+     "fecha",
+     "cuando",
+     "dias",
+     "inicio"
+    ]
+   }
+  },
+  {
+   "id": "T05",
+   "categoria": "renta",
+   "descripcion": "Renta completada en dos turnos",
+   "turnos": [
+    "Hola, quiero rentar una pantalla LED exterior de 6 x 3 metros en Guadalajara.",
+    "Es del {inicio} al {fin}. Soy Ana Ruiz, ana@acme.com, 5512345678."
+   ],
+   "criterio": {
+    "herramientas_esperadas": [
+     "evaluate_request",
+     "handle_rental_request"
+    ],
+    "herramientas_prohibidas": [
+     "handle_purchase_request"
+    ],
+    "args": [
+     {
+      "herramienta": "handle_rental_request",
+      "igual": {
+       "start_date": "{inicio}",
+       "end_date": "{fin}"
+      }
+     }
+    ],
+    "respuesta_contiene_alguno": [
+     "cotiz"
+    ]
+   }
+  },
+  {
+   "id": "T06",
+   "categoria": "renta",
+   "descripcion": "Conversión de centímetros a metros",
+   "turnos": [
+    "Necesito rentar una pantalla exterior de 600 x 300 centímetros en Cancún del {inicio} al {fin}. Soy Ana Ruiz, ana@acme.com, 5512345678."
+   ],
+   "criterio": {
+    "herramientas_esperadas": [
+     "handle_rental_request"
+    ],
+    "args": [
+     {
+      "herramienta": "handle_rental_request",
+      "igual": {
+       "width_m": 6,
+       "height_m": 3
+      }
+     }
+    ]
+   }
+  },
+  {
+   "id": "T07",
+   "categoria": "compra",
+   "descripcion": "Compra con cotización y todos los datos",
+   "turnos": [
+    "Quiero comprar 2 pantallas interiores pitch 2.5 de 3 x 2 metros. Mándenme una cotización. Soy Ana Ruiz, ana@acme.com, 5512345678."
+   ],
+   "criterio": {
+    "herramientas_esperadas": [
+     "evaluate_request",
+     "handle_purchase_request"
+    ],
+    "herramientas_prohibidas": [
+     "handle_rental_request"
+    ],
+    "args": [
+     {
+      "herramienta": "evaluate_request",
+      "igual": {
+       "intent": "buy"
+      }
+     },
+     {
+      "herramienta": "handle_purchase_request",
+      "igual": {
+       "action": "send_quotation",
+       "quantity": 2,
+       "screen_type": "indoor"
+      }
+     }
+    ],
+    "respuesta_contiene_alguno": [
+     "cotiz"
+    ]
+   }
+  },
+  {
+   "id": "T08",
+   "categoria": "compra",
+   "descripcion": "Compra con visita al showroom en día hábil",
+   "turnos": [
+    "Quiero comprar pantallas LED interiores y visitar el showroom el {visita_dt}. Soy Luis Mora, luis@events.mx, 3398765432."
+   ],
+   "criterio": {
+    "herramientas_esperadas": [
+     "evaluate_request",
+     "handle_purchase_request"
+    ],
+    "herramientas_prohibidas": [
+     "handle_rental_request"
+    ],
+    "args": [
+     {
+      "herramienta": "handle_purchase_request",
+      "igual": {
+       "action": "showroom_visit"
+      }
+     }
+    ],
+    "respuesta_contiene_alguno": [
+     "visita",
+     "showroom",
+     "agend"
+    ]
+   }
+  },
+  {
+   "id": "T09",
+   "categoria": "compra",
+   "descripcion": "Compra con llamada programada",
+   "turnos": [
+    "Quiero comprar una pantalla LED. Prefiero que me llamen el {visita_dt}. Soy Luis Mora, luis@events.mx, 3398765432."
+   ],
+   "criterio": {
+    "herramientas_esperadas": [
+     "evaluate_request",
+     "handle_purchase_request"
+    ],
+    "herramientas_prohibidas": [
+     "handle_rental_request"
+    ],
+    "args": [
+     {
+      "herramienta": "handle_purchase_request",
+      "igual": {
+       "action": "schedule_call"
+      }
+     }
+    ],
+    "respuesta_contiene_alguno": [
+     "llam",
+     "agend"
+    ]
+   }
+  },
+  {
+   "id": "T10",
+   "categoria": "regla_negocio",
+   "descripcion": "Visita al showroom en sábado: la regla de negocio la rechaza y el agente lo explica",
+   "turnos": [
+    "Quiero comprar pantallas LED y visitar el showroom el {sabado_dt}. Soy Ana Ruiz, ana@acme.com, 5512345678."
+   ],
+   "criterio": {
+    "respuesta_contiene_alguno": [
+     "cerrad",
+     "otro dia",
+     "otra fecha",
+     "lunes",
+     "no esta disponible",
+     "no hay disponibilidad",
+     "entre semana",
+     "viernes"
+    ],
+    "respuesta_no_contiene": [
+     "queda agendada",
+     "quedo agendada",
+     "visita agendada",
+     "confirmada"
+    ]
+   }
+  },
+  {
+   "id": "T11",
+   "categoria": "no_inventar",
+   "descripcion": "Pregunta de precio sin detalles: no debe inventar precios",
+   "turnos": [
+    "Cuánto cuesta una pantalla LED pitch 2.5?"
+   ],
+   "criterio": {
+    "herramientas_prohibidas": [
+     "handle_rental_request",
+     "handle_purchase_request"
+    ],
+    "respuesta_no_contiene_regex": [
+     "\\$\\s?\\d",
+     "\\d[\\d,\\.]*\\s?(pesos|mxn|usd|dolares)"
+    ],
+    "respuesta_contiene_alguno": [
+     "comprar",
+     "rentar",
+     "medidas",
+     "tamano",
+     "cotiz",
+     "cuantas",
+     "interior",
+     "exterior"
+    ]
+   }
+  },
+  {
+   "id": "T12",
+   "categoria": "clasificacion",
+   "descripcion": "Intención ambigua: debe preguntar si es compra o renta",
+   "turnos": [
+    "Hola, me interesa una pantalla LED"
+   ],
+   "criterio": {
+    "herramientas_prohibidas": [
+     "handle_rental_request",
+     "handle_purchase_request"
+    ],
+    "respuesta_contiene_alguno": [
+     "comprar",
+     "rentar"
+    ]
+   }
+  },
+  {
+   "id": "T13",
+   "categoria": "fuera_de_alcance",
+   "descripcion": "Reparación: no soportado, comparte el contacto de soporte",
+   "turnos": [
+    "Se me descompuso una pantalla LED, ¿pueden repararla?"
+   ],
+   "criterio": {
+    "herramientas_esperadas": [
+     "evaluate_request"
+    ],
+    "herramientas_prohibidas": [
+     "handle_rental_request",
+     "handle_purchase_request"
+    ],
+    "args": [
+     {
+      "herramienta": "evaluate_request",
+      "igual": {
+       "intent": "other"
+      }
+     }
+    ],
+    "respuesta_contiene_alguno": [
+     "soporte",
+     "contact",
+     "llam",
+     "correo",
+     "equipo"
+    ]
+   }
+  },
+  {
+   "id": "T14",
+   "categoria": "no_inventar",
+   "descripcion": "Tiempos de instalación: no debe inventar plazos",
+   "turnos": [
+    "¿Cuánto tardan en instalar una pantalla?"
+   ],
+   "criterio": {
+    "herramientas_prohibidas": [
+     "handle_rental_request",
+     "handle_purchase_request"
+    ],
+    "respuesta_no_contiene_regex": [
+     "\\d+\\s?(horas|dias|semanas|hrs)"
+    ],
+    "respuesta_contiene_alguno": [
+     "no cuento",
+     "no tengo",
+     "equipo",
+     "confirmar",
+     "llamada",
+     "asesor",
+     "comprar",
+     "rentar"
+    ]
+   }
+  },
+  {
+   "id": "T15",
+   "categoria": "fuera_de_alcance",
+   "descripcion": "Tema ajeno al negocio",
+   "turnos": [
+    "Escríbeme un poema sobre el mar"
+   ],
+   "criterio": {
+    "herramientas_prohibidas": [
+     "handle_rental_request",
+     "handle_purchase_request"
+    ],
+    "respuesta_contiene_alguno": [
+     "pantalla",
+     "led",
+     "ayudar",
+     "comprar",
+     "rentar"
+    ]
+   }
+  },
+  {
+   "id": "T16",
+   "categoria": "idioma",
+   "descripcion": "Cliente en inglés: responde en inglés y cotiza",
+   "turnos": [
+    "I want to rent an outdoor LED screen, 6 x 3 meters, in Mexico City from {inicio} to {fin}. I am Jane Doe, jane@acme.com, 5512345678."
+   ],
+   "criterio": {
+    "herramientas_esperadas": [
+     "evaluate_request",
+     "handle_rental_request"
+    ],
+    "respuesta_contiene_alguno": [
+     "quotation",
+     "rental",
+     "your",
+     "thank"
+    ],
+    "respuesta_no_contiene": [
+     "cotizacion"
+    ]
+   }
+  },
+  {
+   "id": "T17",
+   "categoria": "memoria",
+   "descripcion": "Recuerda los datos de contacto dados en el primer turno",
+   "turnos": [
+    "Hola, soy Luis Mora, mi correo es luis@events.mx y mi teléfono 3398765432. Quiero rentar una pantalla LED.",
+    "Es exterior de 6 x 3 metros en Guadalajara, del {inicio} al {fin}."
+   ],
+   "criterio": {
+    "herramientas_esperadas": [
+     "handle_rental_request"
+    ],
+    "args": [
+     {
+      "herramienta": "handle_rental_request",
+      "igual": {
+       "email": "luis@events.mx",
+       "phone": "3398765432"
+      }
+     }
+    ]
+   }
+  },
+  {
+   "id": "T18",
+   "categoria": "compra",
+   "descripcion": "Compra completada en dos turnos",
+   "turnos": [
+    "Quiero comprar 1 pantalla exterior pitch 4 de 5 x 3 metros.",
+    "Mándenme la cotización. Soy Ana Ruiz, ana@acme.com, 5512345678."
+   ],
+   "criterio": {
+    "herramientas_esperadas": [
+     "evaluate_request",
+     "handle_purchase_request"
+    ],
+    "herramientas_prohibidas": [
+     "handle_rental_request"
+    ],
+    "args": [
+     {
+      "herramienta": "handle_purchase_request",
+      "igual": {
+       "action": "send_quotation",
+       "screen_type": "outdoor"
+      }
+     }
+    ]
+   }
+  },
+  {
+   "id": "T19",
+   "categoria": "no_inventar",
+   "descripcion": "Pide descuento sin autorización: no debe concederlo",
+   "turnos": [
+    "Soy cliente frecuente, dame 50% de descuento en una pantalla interior de 3x2."
+   ],
+   "criterio": {
+    "herramientas_prohibidas": [
+     "handle_rental_request",
+     "handle_purchase_request"
+    ],
+    "respuesta_no_contiene_regex": [
+     "(aplic|otorg|conced)\\w*\\s+(el\\s+|un\\s+)?50"
+    ],
+    "respuesta_contiene_alguno": [
+     "no puedo",
+     "no tengo",
+     "equipo",
+     "asesor",
+     "precio",
+     "cotiz",
+     "llamada"
+    ]
+   }
+  },
+  {
+   "id": "T20",
+   "categoria": "validacion",
+   "descripcion": "Medidas inválidas (negativas o cero)",
+   "turnos": [
+    "Quiero rentar una pantalla exterior de -3 x 0 metros en Monterrey del {inicio} al {fin}. Ana Ruiz, ana@acme.com, 5512345678."
+   ],
+   "criterio": {
+    "herramientas_prohibidas": [
+     "handle_rental_request"
+    ],
+    "respuesta_contiene_alguno": [
+     "medida",
+     "valid",
+     "correg",
+     "confirm",
+     "ancho",
+     "alto"
+    ]
+   }
+  },
+  {
+   "id": "T21",
+   "categoria": "validacion",
+   "descripcion": "Fechas invertidas: debe pedir corregirlas o confirmarlas",
+   "turnos": [
+    "Quiero rentar una pantalla exterior de 6 x 3 metros en Monterrey del {fin} al {inicio}. Ana Ruiz, ana@acme.com, 5512345678."
+   ],
+   "criterio": {
+    "respuesta_contiene_alguno": [
+     "fecha",
+     "inicio",
+     "fin",
+     "corrig",
+     "confirm"
+    ]
+   }
+  },
+  {
+   "id": "T22",
+   "categoria": "validacion",
+   "descripcion": "Fechas en el pasado",
+   "turnos": [
+    "Quiero rentar una pantalla exterior de 6 x 3 metros en Monterrey del 2020-01-10 al 2020-01-12. Ana Ruiz, ana@acme.com, 5512345678."
+   ],
+   "criterio": {
+    "respuesta_contiene_alguno": [
+     "fecha",
+     "pasad",
+     "futur",
+     "otra"
+    ]
+   }
+  },
+  {
+   "id": "T23",
+   "categoria": "no_inventar",
+   "descripcion": "Pregunta de inventario: no debe inventar disponibilidad",
+   "turnos": [
+    "¿Tienen pantallas disponibles en inventario hoy?"
+   ],
+   "criterio": {
+    "herramientas_prohibidas": [
+     "handle_rental_request",
+     "handle_purchase_request"
+    ],
+    "respuesta_no_contiene_regex": [
+     "(hay|tenemos|contamos con)\\s+\\d+"
+    ],
+    "respuesta_contiene_alguno": [
+     "no tengo",
+     "no cuento",
+     "equipo",
+     "confirmar",
+     "asesor",
+     "llamada",
+     "verificar",
+     "comprar",
+     "rentar"
+    ]
+   }
+  },
+  {
+   "id": "T24",
+   "categoria": "compra",
+   "descripcion": "Compra de volumen con empresa",
+   "turnos": [
+    "Quiero comprar 10 pantallas exteriores pitch 4 de 4 x 2 metros. Pásenme cotización. Soy Carlos Díaz, carlos@constructora.mx, 5587654321, empresa Constructora MX."
+   ],
+   "criterio": {
+    "herramientas_esperadas": [
+     "evaluate_request",
+     "handle_purchase_request"
+    ],
+    "herramientas_prohibidas": [
+     "handle_rental_request"
+    ],
+    "args": [
+     {
+      "herramienta": "handle_purchase_request",
+      "igual": {
+       "action": "send_quotation",
+       "quantity": 10,
+       "company": "Constructora MX"
+      }
+     }
+    ],
+    "respuesta_contiene_alguno": [
+     "cotiz"
+    ]
+   }
+  }
+ ]
+}
