@@ -1,5 +1,6 @@
 """Tests for the deployment helpers (no AWS needed).  Run:  pytest test_despliegue.py -v"""
 import ast
+import json
 from pathlib import Path
 
 import permisos_runtime as pr
@@ -61,3 +62,17 @@ def test_role_and_arn_are_read_from_yaml(tmp_path):
     assert pr.rol_desde_yaml(y) == "AmazonBedrockAgentCoreSDKRuntime-us-east-2-abc"
     assert pb.arn_desde_yaml(y).endswith("runtime/led_agent-XYZ")
     assert pr.rol_desde_yaml(tmp_path / "nada.yaml") is None
+
+
+def test_web_policy_is_minimal_and_zip_has_the_page():
+    import io
+    import zipfile
+
+    import desplegar_web as dw
+    arn = "arn:aws:bedrock-agentcore:us-east-2:123456789012:runtime/led_agent-X"
+    p = dw.politica("us-east-2", "123456789012", arn)
+    por_sid = {s["Sid"]: s for s in p["Statement"]}
+    assert por_sid["CallTheAgent"]["Resource"][0] == arn
+    assert por_sid["ReadScores"]["Action"] == "dynamodb:GetItem"
+    assert "dynamodb:Scan" not in json.dumps(p)                       # the public Lambda cannot scan tables
+    assert set(zipfile.ZipFile(io.BytesIO(dw.zip_bytes())).namelist()) == set(dw.ARCHIVOS)

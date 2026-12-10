@@ -38,16 +38,28 @@ class FakeTabla:
         self.items.pop(self._k(Key), None)
 
     def update_item(self, Key, UpdateExpression, ExpressionAttributeValues,
-                    ExpressionAttributeNames=None, ConditionExpression=None):
+                    ExpressionAttributeNames=None, ConditionExpression=None, ReturnValues=None):
         k = self._k(Key)
         if ConditionExpression and k not in self.items:
             raise RuntimeError("ConditionalCheckFailed")
         item = self.items.setdefault(k, dict(Key))
         nombres = ExpressionAttributeNames or {}
-        for parte in UpdateExpression.removeprefix("SET ").split(","):
+        cambiados = {}
+        # supports "SET a = :x, b = :y" and "ADD n :v SET a = :x"
+        suma, _, resto = UpdateExpression.partition("SET ") if UpdateExpression.startswith("ADD") \
+            else ("", "", UpdateExpression.removeprefix("SET "))
+        if suma:
+            campo, valor = suma.removeprefix("ADD ").split()
+            item[campo] = item.get(campo, 0) + ExpressionAttributeValues[valor]
+            cambiados[campo] = item[campo]
+        for parte in resto.split(","):
+            if not parte.strip():
+                continue
             izq, der = (x.strip() for x in parte.split("="))
             self._check({"v": ExpressionAttributeValues[der]})
             item[nombres.get(izq, izq)] = ExpressionAttributeValues[der]
+            cambiados[nombres.get(izq, izq)] = ExpressionAttributeValues[der]
+        return {"Attributes": cambiados} if ReturnValues else {}
 
     def query(self, KeyConditionExpression, ExpressionAttributeValues,
               ExpressionAttributeNames=None, **kw):
