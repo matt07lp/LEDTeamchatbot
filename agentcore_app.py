@@ -17,7 +17,7 @@ Run locally (needs LLM_PROVIDER=bedrock + AWS credentials, or any other provider
 Deploy (as in Clase 9): agentcore configure -e agentcore_app.py  ->  agentcore launch
 
 Payload:   {"prompt": "<customer text>", "session_id": "<optional customer id>"}
-Response:  {"reply", "lead_id", "event", "analysis": {...} | null, "tools": [...]}
+Response:  {"reply", "lead_id", "event", "analysis": {...} | null, "tools": [...], "usage": {tokens} | null}
 
 Memory:  with LED_STORAGE=dynamodb the chat history of each session_id is stored in the
          led_conversations table (expires after CONVERSATION_TTL_DAYS), so it survives restarts.
@@ -36,6 +36,7 @@ import time
 import whatsapp_webhook as wh
 from lead_analyst import analizar_lead, construir_transcripcion
 from trazas import traza_para_web
+from uso import medir, resumen
 
 logger = logging.getLogger("agentcore")
 
@@ -53,6 +54,8 @@ def _registrar_turno(usuario: str, resultado: dict, inicio: float) -> None:
         "score": analisis.get("score"),
         "priority": analisis.get("priority"),
         "latency_ms": int((time.monotonic() - inicio) * 1000),
+        "input_tokens": (resultado.get("usage") or {}).get("input_tokens"),
+        "output_tokens": (resultado.get("usage") or {}).get("output_tokens"),
         "error": bool(resultado.get("error")),
     }
     logger.info(json.dumps(datos))
@@ -74,24 +77,26 @@ async def procesar_invocacion(payload: dict, session_id: str | None = None) -> d
         return {"error": "Missing 'prompt' in the payload."}
     usuario = str(payload.get("session_id") or session_id or "anonymous")
 
-    turno = await wh.ejecutar_turno(usuario, texto)
-    if turno["respuesta"] == wh.MSG_ERROR:
-        logger.error("Agent turn failed for session %s", usuario)
-    resultado = {
-        "reply": turno["respuesta"],
-        "lead_id": turno["lead_id"],
-        "event": turno["evento"],
-        "tools": traza_para_web(turno["nuevos"]),
-        "analysis": None,
-    }
+    with medir() as cb:
+        turno = await wh.ejecutar_turno(usuario, texto)
+        if turno["respuesta"] == wh.MSG_ERROR:
+            logger.error("Agent turn failed for session %s", usuario)
+        resultado = {
+            "reply": turno["respuesta"],
+            "lead_id": turno["lead_id"],
+            "event": turno["evento"],
+            "tools": traza_para_web(turno["nuevos"]),
+            "analysis": None,
+        }
 
-    # Agent 2 (sequential step). A failure here never affects the customer's reply.
-    if turno["evento"] and turno["lead_id"]:
-        try:
-            resultado["analysis"] = await analizar_lead(
-                turno["lead_id"], construir_transcripcion(turno["mensajes"]))
-        except Exception:
-            logger.exception("Lead analysis failed for %s", turno["lead_id"])
+        # Agent 2 (sequential step). A failure here never affects the customer's reply.
+        if turno["evento"] and turno["lead_id"]:
+            try:
+                resultado["analysis"] = await analizar_lead(
+                    turno["lead_id"], construir_transcripcion(turno["mensajes"]))
+            except Exception:
+                logger.exception("Lead analysis failed for %s", turno["lead_id"])
+    resultado["usage"] = resumen(cb)
     _registrar_turno(usuario, {**resultado, "error": turno["respuesta"] == wh.MSG_ERROR}, inicio)
     return resultado
 

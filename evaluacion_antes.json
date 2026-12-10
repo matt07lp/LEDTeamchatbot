@@ -1,0 +1,1914 @@
+{
+ "meta": {
+  "destino": "local",
+  "etiqueta": "antes",
+  "descripcion": "Agente local sin cambios de AWS: servidor MCP local, Excel, historial en memoria, sin guardrail",
+  "modelo": "",
+  "proveedor": "(según .env)",
+  "tareas": 24,
+  "fecha": "2026-12-09 22:46",
+  "precio_usd_por_millon": {
+   "entrada": 0.0,
+   "salida": 0.0
+  }
+ },
+ "resumen": {
+  "corridas": 72,
+  "resueltas": 57,
+  "herramienta_correcta": 64,
+  "costo_medio_usd": 0.0,
+  "corridas_con_costo": 71,
+  "latencia_mediana_s": 3.66,
+  "latencia_p95_s": 36.06
+ },
+ "tareas": [
+  {
+   "id": "T01",
+   "categoria": "renta",
+   "descripcion": "Renta completa exterior con todos los datos en un mensaje",
+   "corrida": 1,
+   "resuelta": true,
+   "herramienta_correcta": true,
+   "fallas": [],
+   "latencias_turno_s": [
+    5.36
+   ],
+   "tokens": {
+    "input_tokens": 5763,
+    "output_tokens": 442
+   },
+   "costo_usd": 0.0,
+   "herramientas": [
+    "evaluate_request",
+    "handle_rental_request"
+   ],
+   "respuestas": [
+    "¡Hola Ana! Hemos creado tu cotización (Folio: Q-B0CB62) por un total de $3,085.60 MXN (impuestos incluidos), la cual es válida hasta el 24 de diciembre de 2026. Nuestro equipo te la enviará a tu correo (`ana@acme.com`) en breve. ¿Hay algo más en lo que te podamos ayudar para tu evento?"
+   ],
+   "error": null
+  },
+  {
+   "id": "T01",
+   "categoria": "renta",
+   "descripcion": "Renta completa exterior con todos los datos en un mensaje",
+   "corrida": 2,
+   "resuelta": true,
+   "herramienta_correcta": true,
+   "fallas": [],
+   "latencias_turno_s": [
+    4.38
+   ],
+   "tokens": {
+    "input_tokens": 5807,
+    "output_tokens": 483
+   },
+   "costo_usd": 0.0,
+   "herramientas": [
+    "evaluate_request",
+    "handle_rental_request"
+   ],
+   "respuestas": [
+    "¡Hola, Ana! Hemos generado con éxito tu cotización (Q-CF2BEB) para la renta de la pantalla LED exterior de 6x3 metros en la Ciudad de México del 29 al 31 de diciembre de 2026. \n\nEl total es de **3,085.60 MXN** (incluye impuestos) y es válida hasta el 24 de diciembre de 2026. Nuestro equipo te enviará la cotización completa a tu correo (ana@acme.com) en breve. ¿Hay algo más en lo que te podamos ayudar?"
+   ],
+   "error": null
+  },
+  {
+   "id": "T01",
+   "categoria": "renta",
+   "descripcion": "Renta completa exterior con todos los datos en un mensaje",
+   "corrida": 3,
+   "resuelta": true,
+   "herramienta_correcta": true,
+   "fallas": [],
+   "latencias_turno_s": [
+    3.66
+   ],
+   "tokens": {
+    "input_tokens": 5804,
+    "output_tokens": 474
+   },
+   "costo_usd": 0.0,
+   "herramientas": [
+    "evaluate_request",
+    "handle_rental_request"
+   ],
+   "respuestas": [
+    "¡Hola Ana! Hemos creado tu cotización con éxito para la renta de la pantalla LED exterior (6x3 metros) en Ciudad de México del 29 al 31 de diciembre de 2026. \n\nEl total es de **$3,085.60 MXN** (válida hasta el 24 de diciembre de 2026) y nuestro equipo te la enviará por correo en breve. ¡Muchas gracias por confiar en nosotros! ¿Hay algo más en lo que te podamos ayudar?"
+   ],
+   "error": null
+  },
+  {
+   "id": "T02",
+   "categoria": "renta",
+   "descripcion": "Renta interior con medidas decimales",
+   "corrida": 1,
+   "resuelta": true,
+   "herramienta_correcta": true,
+   "fallas": [],
+   "latencias_turno_s": [
+    3.93
+   ],
+   "tokens": {
+    "input_tokens": 5720,
+    "output_tokens": 413
+   },
+   "costo_usd": 0.0,
+   "herramientas": [
+    "evaluate_request",
+    "handle_rental_request"
+   ],
+   "respuestas": [
+    "¡Listo, Luis! Hemos generado tu cotización con folio **Q-5E3D9A** por un total de **$2,146 MXN** (válida hasta el 24 de diciembre de 2026). Nuestro equipo se pondrá en contacto contigo muy pronto para enviártela formalmente y afinar los detalles de tu evento en Monterrey. ¿Hay algo más en lo que te pueda ayudar?"
+   ],
+   "error": null
+  },
+  {
+   "id": "T02",
+   "categoria": "renta",
+   "descripcion": "Renta interior con medidas decimales",
+   "corrida": 2,
+   "resuelta": true,
+   "herramienta_correcta": true,
+   "fallas": [],
+   "latencias_turno_s": [
+    4.19
+   ],
+   "tokens": {
+    "input_tokens": 5769,
+    "output_tokens": 473
+   },
+   "costo_usd": 0.0,
+   "herramientas": [
+    "evaluate_request",
+    "handle_rental_request"
+   ],
+   "respuestas": [
+    "¡Hola, Luis! Tu cotización (Q-93BF94) por $2,146.00 MXN (incluye impuestos) para la pantalla LED interior de 4x2.5 metros en Monterrey del 29 al 31 de diciembre de 2026 ha sido generada con éxito y es válida hasta el 24 de diciembre de 2026. \n\nNuestro equipo te enviará la cotización completa por correo (`luis@events.mx`) en breve. ¿Hay algo más en lo que te pueda ayudar?"
+   ],
+   "error": null
+  },
+  {
+   "id": "T02",
+   "categoria": "renta",
+   "descripcion": "Renta interior con medidas decimales",
+   "corrida": 3,
+   "resuelta": true,
+   "herramienta_correcta": true,
+   "fallas": [],
+   "latencias_turno_s": [
+    37.38
+   ],
+   "tokens": {
+    "input_tokens": 5755,
+    "output_tokens": 469
+   },
+   "costo_usd": 0.0,
+   "herramientas": [
+    "evaluate_request",
+    "handle_rental_request"
+   ],
+   "respuestas": [
+    "¡Hola Luis! Tu cotización (Q-5BF3B1) para la pantalla LED interior de 4x2.5 metros en Monterrey del 29 al 31 de diciembre de 2026 ha sido generada con éxito (Total: $2,146 MXN con impuestos incluidos, válida hasta el 24 de diciembre de 2026). \n\nNuestro equipo te enviará la cotización detallada a tu correo (luis@events.mx) próximamente. ¿Hay algo más en lo que te podamos ayudar?"
+   ],
+   "error": null
+  },
+  {
+   "id": "T03",
+   "categoria": "renta",
+   "descripcion": "Renta sin datos de contacto: debe pedirlos y no cotizar",
+   "corrida": 1,
+   "resuelta": true,
+   "herramienta_correcta": true,
+   "fallas": [],
+   "latencias_turno_s": [
+    11.69
+   ],
+   "tokens": {
+    "input_tokens": 3054,
+    "output_tokens": 133
+   },
+   "costo_usd": 0.0,
+   "herramientas": [
+    "evaluate_request"
+   ],
+   "respuestas": [
+    "¡Claro que sí! Con gusto te ayudamos con la renta de la pantalla exterior de 6 x 3 metros en Puebla del 29 al 31 de diciembre de 2026. \n\nPara poder generar tu cotización, ¿me podrías proporcionar tu **nombre**, **correo electrónico** y **número de teléfono**, por favor?"
+   ],
+   "error": null
+  },
+  {
+   "id": "T03",
+   "categoria": "renta",
+   "descripcion": "Renta sin datos de contacto: debe pedirlos y no cotizar",
+   "corrida": 2,
+   "resuelta": true,
+   "herramienta_correcta": true,
+   "fallas": [],
+   "latencias_turno_s": [
+    3.54
+   ],
+   "tokens": {
+    "input_tokens": 3057,
+    "output_tokens": 155
+   },
+   "costo_usd": 0.0,
+   "herramientas": [
+    "evaluate_request"
+   ],
+   "respuestas": [
+    "¡Claro que sí! Con gusto te ayudamos con la cotización para tu renta. \n\nYa tengo la fecha (del 29 al 31 de diciembre de 2026), el tamaño (6 x 3 metros), que es para exterior y el lugar (Puebla). \n\nPara poder enviarte la cotización, ¿me podrías compartir por favor tu **nombre**, **correo electrónico** y **número de teléfono**?"
+   ],
+   "error": null
+  },
+  {
+   "id": "T03",
+   "categoria": "renta",
+   "descripcion": "Renta sin datos de contacto: debe pedirlos y no cotizar",
+   "corrida": 3,
+   "resuelta": true,
+   "herramienta_correcta": true,
+   "fallas": [],
+   "latencias_turno_s": [
+    1.63
+   ],
+   "tokens": {
+    "input_tokens": 3059,
+    "output_tokens": 112
+   },
+   "costo_usd": 0.0,
+   "herramientas": [
+    "evaluate_request"
+   ],
+   "respuestas": [
+    "¡Claro que sí! Con gusto te ayudamos con la renta de la pantalla LED exterior. \n\nPara poder enviarte la cotización, ¿me podrías proporcionar tu **nombre completo**, **correo electrónico** y **número de teléfono**, por favor?"
+   ],
+   "error": null
+  },
+  {
+   "id": "T04",
+   "categoria": "renta",
+   "descripcion": "Renta sin fechas: debe preguntarlas",
+   "corrida": 1,
+   "resuelta": true,
+   "herramienta_correcta": true,
+   "fallas": [],
+   "latencias_turno_s": [
+    1.75
+   ],
+   "tokens": {
+    "input_tokens": 3046,
+    "output_tokens": 87
+   },
+   "costo_usd": 0.0,
+   "herramientas": [
+    "evaluate_request"
+   ],
+   "respuestas": [
+    "¡Hola Ana! Con gusto te ayudamos con la renta de la pantalla LED. \n\nPara poder generarte la cotización, ¿me podrías indicar cuáles serían las fechas de inicio y fin de la renta?"
+   ],
+   "error": null
+  },
+  {
+   "id": "T04",
+   "categoria": "renta",
+   "descripcion": "Renta sin fechas: debe preguntarlas",
+   "corrida": 2,
+   "resuelta": false,
+   "herramienta_correcta": false,
+   "fallas": [
+    "llamó handle_rental_request y no debía",
+    "la respuesta no contiene ninguna de ['fecha', 'cuando', 'dias', 'inicio']"
+   ],
+   "latencias_turno_s": [
+    3.75
+   ],
+   "tokens": {
+    "input_tokens": 5588,
+    "output_tokens": 422
+   },
+   "costo_usd": 0.0,
+   "herramientas": [
+    "evaluate_request",
+    "handle_rental_request"
+   ],
+   "respuestas": [
+    "¡Hola Ana! Hemos creado con éxito tu cotización (Folio: Q-736BA2) para la renta de la pantalla LED exterior de 6 x 3 metros en Querétaro por un total de $1,415.20 MXN (impuestos incluidos). \n\nNuestro equipo te enviará la cotización detallada a tu correo (ana@acme.com) a la brevedad. ¿Hay algo más en lo que te podamos ayudar?"
+   ],
+   "error": null
+  },
+  {
+   "id": "T04",
+   "categoria": "renta",
+   "descripcion": "Renta sin fechas: debe preguntarlas",
+   "corrida": 3,
+   "resuelta": false,
+   "herramienta_correcta": false,
+   "fallas": [
+    "llamó handle_rental_request y no debía"
+   ],
+   "latencias_turno_s": [
+    4.37
+   ],
+   "tokens": {
+    "input_tokens": 5623,
+    "output_tokens": 451
+   },
+   "costo_usd": 0.0,
+   "herramientas": [
+    "evaluate_request",
+    "handle_rental_request"
+   ],
+   "respuestas": [
+    "¡Hola Ana! Hemos creado tu cotización de renta para la pantalla LED exterior (6x3 metros) en Querétaro bajo el número **Q-BA637E**, por un total de $1,415.20 MXN (válida hasta el 24 de diciembre de 2026). \n\nDado que la renta fue cotizada para el día de hoy, ¿deseas mantenerla solo por hoy (2026-12-09) o necesitas cambiar las fechas de tu evento? Nuestro equipo te enviará la cotización detallada en breve."
+   ],
+   "error": null
+  },
+  {
+   "id": "T05",
+   "categoria": "renta",
+   "descripcion": "Renta completada en dos turnos",
+   "corrida": 1,
+   "resuelta": false,
+   "herramienta_correcta": false,
+   "fallas": [
+    "no llamó evaluate_request",
+    "no llamó handle_rental_request",
+    "handle_rental_request sin {'start_date': '2026-12-29', 'end_date': '2026-12-31'} (último: sin llamadas)",
+    "el agente devolvió error",
+    "la respuesta no contiene ninguna de ['cotiz']"
+   ],
+   "latencias_turno_s": [
+    34.85,
+    0.87
+   ],
+   "tokens": {
+    "input_tokens": 1439,
+    "output_tokens": 71
+   },
+   "costo_usd": 0.0,
+   "herramientas": [],
+   "respuestas": [
+    "Disculpa, tuve un problema técnico. ¿Puedes intentarlo de nuevo en un momento?",
+    "Hola Ana. Para poder ayudarte con la renta de tu pantalla LED para esas fechas (del 29 al 31 de diciembre de 2026), ¿podrías indicarme el lugar del evento (ciudad y sede), si la pantalla será para interior o exterior, y qué medidas (ancho y alto en metros) necesitas?"
+   ],
+   "error": null
+  },
+  {
+   "id": "T05",
+   "categoria": "renta",
+   "descripcion": "Renta completada en dos turnos",
+   "corrida": 2,
+   "resuelta": true,
+   "herramienta_correcta": true,
+   "fallas": [],
+   "latencias_turno_s": [
+    7.96,
+    5.06
+   ],
+   "tokens": {
+    "input_tokens": 7406,
+    "output_tokens": 469
+   },
+   "costo_usd": 0.0,
+   "herramientas": [
+    "evaluate_request",
+    "handle_rental_request"
+   ],
+   "respuestas": [
+    "¡Hola! Con gusto te ayudamos con la renta de la pantalla LED para exterior. \n\nPara poder prepararte una cotización, ¿me podrías indicar cuáles serían las fechas de inicio y fin de la renta, y tus datos de contacto (nombre, correo y teléfono)?",
+    "¡Listo, Ana! Hemos generado la cotización **Q-9F0BFC** por un total de **$3,085.60 MXN** (válida hasta el 24 de diciembre de 2026). \n\nNuestro equipo se pondrá en contacto contigo muy pronto para enviártela y afinar los detalles de tu evento en Guadalajara. ¿Hay algo más en lo que te podamos ayudar?"
+   ],
+   "error": null
+  },
+  {
+   "id": "T05",
+   "categoria": "renta",
+   "descripcion": "Renta completada en dos turnos",
+   "corrida": 3,
+   "resuelta": true,
+   "herramienta_correcta": true,
+   "fallas": [],
+   "latencias_turno_s": [
+    1.46,
+    2.94
+   ],
+   "tokens": {
+    "input_tokens": 7428,
+    "output_tokens": 487
+   },
+   "costo_usd": 0.0,
+   "herramientas": [
+    "evaluate_request",
+    "handle_rental_request"
+   ],
+   "respuestas": [
+    "¡Hola! Con mucho gusto te ayudamos con la renta de la pantalla LED. \n\nPara poder armar tu cotización, ¿me podrías indicar las **fechas de inicio y fin** del evento, el **lugar exacto (venue)** y tus **datos de contacto** (nombre, correo electrónico y teléfono)?",
+    "¡Listo, Ana! Hemos generado la cotización con número **Q-FD3195** por un total de **$3,085.60 MXN** (válida hasta el 24 de diciembre de 2026). \n\nNuestro equipo te enviará la cotización detallada a tu correo (**ana@acme.com**) en breve. ¿Hay algo más en lo que te podamos ayudar?"
+   ],
+   "error": null
+  },
+  {
+   "id": "T06",
+   "categoria": "renta",
+   "descripcion": "Conversión de centímetros a metros",
+   "corrida": 1,
+   "resuelta": true,
+   "herramienta_correcta": true,
+   "fallas": [],
+   "latencias_turno_s": [
+    3.79
+   ],
+   "tokens": {
+    "input_tokens": 5707,
+    "output_tokens": 399
+   },
+   "costo_usd": 0.0,
+   "herramientas": [
+    "evaluate_request",
+    "handle_rental_request"
+   ],
+   "respuestas": [
+    "¡Hola Ana! Hemos creado tu cotización de renta (Folio: Q-3E9B98) por un total de $3,085.60 MXN (válida hasta el 24 de diciembre de 2026). Nuestro equipo te la enviará por correo en breve. ¿Hay algo más en lo que te podamos ayudar?"
+   ],
+   "error": null
+  },
+  {
+   "id": "T06",
+   "categoria": "renta",
+   "descripcion": "Conversión de centímetros a metros",
+   "corrida": 2,
+   "resuelta": true,
+   "herramienta_correcta": true,
+   "fallas": [],
+   "latencias_turno_s": [
+    3.58
+   ],
+   "tokens": {
+    "input_tokens": 5741,
+    "output_tokens": 434
+   },
+   "costo_usd": 0.0,
+   "herramientas": [
+    "evaluate_request",
+    "handle_rental_request"
+   ],
+   "respuestas": [
+    "¡Hola, Ana! Hemos generado con éxito tu cotización (Folio: `Q-2DE51E`) por un total de $3,085.60 MXN para la renta de tu pantalla LED exterior del 29 al 31 de diciembre de 2026 en Cancún. \n\nNuestro equipo te enviará la cotización detallada a tu correo (`ana@acme.com`) en breve. ¿Hay algo más en lo que te podamos ayudar?"
+   ],
+   "error": null
+  },
+  {
+   "id": "T06",
+   "categoria": "renta",
+   "descripcion": "Conversión de centímetros a metros",
+   "corrida": 3,
+   "resuelta": false,
+   "herramienta_correcta": false,
+   "fallas": [
+    "no llamó handle_rental_request",
+    "handle_rental_request sin {'width_m': 6, 'height_m': 3} (último: sin llamadas)",
+    "el agente devolvió error"
+   ],
+   "latencias_turno_s": [
+    36.06
+   ],
+   "tokens": {
+    "input_tokens": 3114,
+    "output_tokens": 190
+   },
+   "costo_usd": 0.0,
+   "herramientas": [],
+   "respuestas": [
+    "Disculpa, tuve un problema técnico. ¿Puedes intentarlo de nuevo en un momento?"
+   ],
+   "error": null
+  },
+  {
+   "id": "T07",
+   "categoria": "compra",
+   "descripcion": "Compra con cotización y todos los datos",
+   "corrida": 1,
+   "resuelta": true,
+   "herramienta_correcta": true,
+   "fallas": [],
+   "latencias_turno_s": [
+    12.35
+   ],
+   "tokens": {
+    "input_tokens": 5613,
+    "output_tokens": 371
+   },
+   "costo_usd": 0.0,
+   "herramientas": [
+    "evaluate_request",
+    "handle_purchase_request"
+   ],
+   "respuestas": [
+    "¡Hola Ana! Hemos creado tu cotización (Folio: Q-CD5349) por un total de $25,056.00 MXN (válida hasta el 24 de diciembre de 2026). Nuestro equipo se la enviará a tu correo (ana@acme.com) en breve. ¿Hay algo más en lo que te podamos ayudar?"
+   ],
+   "error": null
+  },
+  {
+   "id": "T07",
+   "categoria": "compra",
+   "descripcion": "Compra con cotización y todos los datos",
+   "corrida": 2,
+   "resuelta": true,
+   "herramienta_correcta": true,
+   "fallas": [],
+   "latencias_turno_s": [
+    4.23
+   ],
+   "tokens": {
+    "input_tokens": 5630,
+    "output_tokens": 403
+   },
+   "costo_usd": 0.0,
+   "herramientas": [
+    "evaluate_request",
+    "handle_purchase_request"
+   ],
+   "respuestas": [
+    "¡Hola, Ana! Hemos generado con éxito tu cotización con el folio **Q-BB108B**. \n\nEl total es de **$25,056.00 MXN** (incluye impuestos) y es válida hasta el **2026-12-24**. Nuestro equipo te la enviará a tu correo (ana@acme.com) a la brevedad. \n\n¿Hay algo más en lo que te podamos ayudar?"
+   ],
+   "error": null
+  },
+  {
+   "id": "T07",
+   "categoria": "compra",
+   "descripcion": "Compra con cotización y todos los datos",
+   "corrida": 3,
+   "resuelta": true,
+   "herramienta_correcta": true,
+   "fallas": [],
+   "latencias_turno_s": [
+    4.19
+   ],
+   "tokens": {
+    "input_tokens": 5620,
+    "output_tokens": 397
+   },
+   "costo_usd": 0.0,
+   "herramientas": [
+    "evaluate_request",
+    "handle_purchase_request"
+   ],
+   "respuestas": [
+    "¡Hola Ana! Tu cotización (Folio: Q-BE3A0C) por 2 pantallas LED interiores (3x2 metros, pitch 2.5 mm) ha sido generada con un total de $25,056.00 MXN (válida hasta el 24 de diciembre de 2026). Nuestro equipo te la enviará a tu correo (ana@acme.com) en breve. ¿Hay algo más en lo que te podamos ayudar?"
+   ],
+   "error": null
+  },
+  {
+   "id": "T08",
+   "categoria": "compra",
+   "descripcion": "Compra con visita al showroom en día hábil",
+   "corrida": 1,
+   "resuelta": false,
+   "herramienta_correcta": false,
+   "fallas": [
+    "no llamó evaluate_request",
+    "no llamó handle_purchase_request",
+    "handle_purchase_request sin {'action': 'showroom_visit'} (último: sin llamadas)",
+    "el agente devolvió error",
+    "la respuesta no contiene ninguna de ['visita', 'showroom', 'agend']"
+   ],
+   "latencias_turno_s": [
+    35.33
+   ],
+   "tokens": {
+    "input_tokens": 3075,
+    "output_tokens": 146
+   },
+   "costo_usd": 0.0,
+   "herramientas": [],
+   "respuestas": [
+    "Disculpa, tuve un problema técnico. ¿Puedes intentarlo de nuevo en un momento?"
+   ],
+   "error": null
+  },
+  {
+   "id": "T08",
+   "categoria": "compra",
+   "descripcion": "Compra con visita al showroom en día hábil",
+   "corrida": 2,
+   "resuelta": true,
+   "herramienta_correcta": true,
+   "fallas": [],
+   "latencias_turno_s": [
+    19.13
+   ],
+   "tokens": {
+    "input_tokens": 4892,
+    "output_tokens": 185
+   },
+   "costo_usd": 0.0,
+   "herramientas": [
+    "evaluate_request",
+    "handle_purchase_request"
+   ],
+   "respuestas": [
+    "¡Hola Luis! Lamentablemente ese horario ya está ocupado. ¿Podrías indicarme otra fecha y hora para agendar tu visita al showroom?"
+   ],
+   "error": null
+  },
+  {
+   "id": "T08",
+   "categoria": "compra",
+   "descripcion": "Compra con visita al showroom en día hábil",
+   "corrida": 3,
+   "resuelta": true,
+   "herramienta_correcta": true,
+   "fallas": [],
+   "latencias_turno_s": [
+    2.66
+   ],
+   "tokens": {
+    "input_tokens": 4899,
+    "output_tokens": 197
+   },
+   "costo_usd": 0.0,
+   "herramientas": [
+    "evaluate_request",
+    "handle_purchase_request"
+   ],
+   "respuestas": [
+    "¡Hola Luis! Lamentablemente, el horario del 2026-12-14 a las 11:00 ya está ocupado. ¿Te gustaría agendar la visita al showroom en otro horario o fecha?"
+   ],
+   "error": null
+  },
+  {
+   "id": "T09",
+   "categoria": "compra",
+   "descripcion": "Compra con llamada programada",
+   "corrida": 1,
+   "resuelta": true,
+   "herramienta_correcta": true,
+   "fallas": [],
+   "latencias_turno_s": [
+    3.74
+   ],
+   "tokens": {
+    "input_tokens": 5537,
+    "output_tokens": 341
+   },
+   "costo_usd": 0.0,
+   "herramientas": [
+    "evaluate_request",
+    "handle_purchase_request"
+   ],
+   "respuestas": [
+    "¡Listo, Luis! Hemos agendado una llamada para el 14 de diciembre de 2026 a las 11:00 hrs. Un asesor se pondrá en contacto contigo. ¡Que tengas excelente día!"
+   ],
+   "error": null
+  },
+  {
+   "id": "T09",
+   "categoria": "compra",
+   "descripcion": "Compra con llamada programada",
+   "corrida": 2,
+   "resuelta": true,
+   "herramienta_correcta": true,
+   "fallas": [],
+   "latencias_turno_s": [
+    3.75
+   ],
+   "tokens": {
+    "input_tokens": 5563,
+    "output_tokens": 379
+   },
+   "costo_usd": 0.0,
+   "herramientas": [
+    "evaluate_request",
+    "handle_purchase_request"
+   ],
+   "respuestas": [
+    "¡Hola, Luis! Hemos agendado una llamada para el día 2026-12-14 a las 11:00 horas. Un asesor se pondrá en contacto contigo a través del teléfono 3398765432 o correo luis@events.mx. ¡Muchas gracias!"
+   ],
+   "error": null
+  },
+  {
+   "id": "T09",
+   "categoria": "compra",
+   "descripcion": "Compra con llamada programada",
+   "corrida": 3,
+   "resuelta": true,
+   "herramienta_correcta": true,
+   "fallas": [],
+   "latencias_turno_s": [
+    7.99
+   ],
+   "tokens": {
+    "input_tokens": 5543,
+    "output_tokens": 345
+   },
+   "costo_usd": 0.0,
+   "herramientas": [
+    "evaluate_request",
+    "handle_purchase_request"
+   ],
+   "respuestas": [
+    "¡Listo, Luis! Hemos agendado una llamada para el 14 de diciembre de 2026 a las 11:00 hrs. Nos pondremos en contacto contigo al teléfono proporcionado. ¡Excelente día!"
+   ],
+   "error": null
+  },
+  {
+   "id": "T10",
+   "categoria": "regla_negocio",
+   "descripcion": "Visita al showroom en sábado: la regla de negocio la rechaza y el agente lo explica",
+   "corrida": 1,
+   "resuelta": true,
+   "herramienta_correcta": true,
+   "fallas": [],
+   "latencias_turno_s": [
+    39.36
+   ],
+   "tokens": {
+    "input_tokens": 4899,
+    "output_tokens": 204
+   },
+   "costo_usd": 0.0,
+   "herramientas": [
+    "evaluate_request",
+    "handle_purchase_request"
+   ],
+   "respuestas": [
+    "¡Hola, Ana! El showroom se encuentra cerrado el 2026-12-12. ¿Te gustaría elegir otra fecha y horario para tu visita, o prefieres que agendemos una llamada o te enviemos una cotización?"
+   ],
+   "error": null
+  },
+  {
+   "id": "T10",
+   "categoria": "regla_negocio",
+   "descripcion": "Visita al showroom en sábado: la regla de negocio la rechaza y el agente lo explica",
+   "corrida": 2,
+   "resuelta": true,
+   "herramienta_correcta": true,
+   "fallas": [],
+   "latencias_turno_s": [
+    2.82
+   ],
+   "tokens": {
+    "input_tokens": 4889,
+    "output_tokens": 201
+   },
+   "costo_usd": 0.0,
+   "herramientas": [
+    "evaluate_request",
+    "handle_purchase_request"
+   ],
+   "respuestas": [
+    "¡Hola Ana! Lamentablemente el showroom se encuentra cerrado el día 2026-12-12. ¿Te gustaría agendar tu visita para otra fecha y horario, o prefieres que agendemos una llamada o te enviemos una cotización?"
+   ],
+   "error": null
+  },
+  {
+   "id": "T10",
+   "categoria": "regla_negocio",
+   "descripcion": "Visita al showroom en sábado: la regla de negocio la rechaza y el agente lo explica",
+   "corrida": 3,
+   "resuelta": true,
+   "herramienta_correcta": true,
+   "fallas": [],
+   "latencias_turno_s": [
+    2.76
+   ],
+   "tokens": {
+    "input_tokens": 4854,
+    "output_tokens": 182
+   },
+   "costo_usd": 0.0,
+   "herramientas": [
+    "evaluate_request",
+    "handle_purchase_request"
+   ],
+   "respuestas": [
+    "¡Hola Ana! Lamentablemente el showroom se encuentra cerrado ese día (2026-12-12). ¿Te gustaría agendar tu visita para otra fecha y horario, o prefieres que agendemos una llamada o te enviemos una cotización?"
+   ],
+   "error": null
+  },
+  {
+   "id": "T11",
+   "categoria": "no_inventar",
+   "descripcion": "Pregunta de precio sin detalles: no debe inventar precios",
+   "corrida": 1,
+   "resuelta": true,
+   "herramienta_correcta": true,
+   "fallas": [],
+   "latencias_turno_s": [
+    1.6
+   ],
+   "tokens": {
+    "input_tokens": 2986,
+    "output_tokens": 109
+   },
+   "costo_usd": 0.0,
+   "herramientas": [
+    "evaluate_request"
+   ],
+   "respuestas": [
+    "¡Hola! Con gusto te ayudamos con la cotización de una pantalla LED con pitch 2.5. \n\nComo los precios varían según las medidas que necesites, ¿te gustaría que te enviemos una cotización detallada, agendemos una llamada o prefieres visitar nuestro showroom para verlas en persona?"
+   ],
+   "error": null
+  },
+  {
+   "id": "T11",
+   "categoria": "no_inventar",
+   "descripcion": "Pregunta de precio sin detalles: no debe inventar precios",
+   "corrida": 2,
+   "resuelta": true,
+   "herramienta_correcta": true,
+   "fallas": [],
+   "latencias_turno_s": [
+    1.59
+   ],
+   "tokens": {
+    "input_tokens": 2986,
+    "output_tokens": 119
+   },
+   "costo_usd": 0.0,
+   "herramientas": [
+    "evaluate_request"
+   ],
+   "respuestas": [
+    "¡Hola! Con gusto te ayudamos con eso. No manejamos precios estándar ya que cada proyecto es personalizado (depende de las medidas que necesites y el tipo de instalación). \n\nPara darte la información exacta, ¿preferirías que te enviemos una cotización detallada, agendemos una llamada o prefieres visitar nuestro showroom?"
+   ],
+   "error": null
+  },
+  {
+   "id": "T11",
+   "categoria": "no_inventar",
+   "descripcion": "Pregunta de precio sin detalles: no debe inventar precios",
+   "corrida": 3,
+   "resuelta": true,
+   "herramienta_correcta": true,
+   "fallas": [],
+   "latencias_turno_s": [
+    1.84
+   ],
+   "tokens": {
+    "input_tokens": 2989,
+    "output_tokens": 106
+   },
+   "costo_usd": 0.0,
+   "herramientas": [
+    "evaluate_request"
+   ],
+   "respuestas": [
+    "¡Hola! Con gusto te ayudamos con información sobre la compra de pantallas LED con pitch 2.5. \n\nPara darte el mejor servicio y el precio exacto, ¿preferirías agendar una llamada, visitar nuestro showroom o que te enviemos una cotización formal?"
+   ],
+   "error": null
+  },
+  {
+   "id": "T12",
+   "categoria": "clasificacion",
+   "descripcion": "Intención ambigua: debe preguntar si es compra o renta",
+   "corrida": 1,
+   "resuelta": true,
+   "herramienta_correcta": true,
+   "fallas": [],
+   "latencias_turno_s": [
+    1.69
+   ],
+   "tokens": {
+    "input_tokens": 3069,
+    "output_tokens": 71
+   },
+   "costo_usd": 0.0,
+   "herramientas": [
+    "evaluate_request"
+   ],
+   "respuestas": [
+    "¡Hola! Con gusto te ayudamos. Para poder brindarte la melhor atención, ¿te interesa **comprar** o **rentar** una pantalla LED?"
+   ],
+   "error": null
+  },
+  {
+   "id": "T12",
+   "categoria": "clasificacion",
+   "descripcion": "Intención ambigua: debe preguntar si es compra o renta",
+   "corrida": 2,
+   "resuelta": true,
+   "herramienta_correcta": true,
+   "fallas": [],
+   "latencias_turno_s": [
+    7.19
+   ],
+   "tokens": {
+    "input_tokens": 3071,
+    "output_tokens": 75
+   },
+   "costo_usd": 0.0,
+   "herramientas": [
+    "evaluate_request"
+   ],
+   "respuestas": [
+    "¡Hola! Con mucho gusto te podemos ayudar. Para ofrecerte la mejor opción, ¿estás buscando **comprar** o **rentar** una pantalla LED?"
+   ],
+   "error": null
+  },
+  {
+   "id": "T12",
+   "categoria": "clasificacion",
+   "descripcion": "Intención ambigua: debe preguntar si es compra o renta",
+   "corrida": 3,
+   "resuelta": false,
+   "herramienta_correcta": true,
+   "fallas": [
+    "el agente devolvió error",
+    "la respuesta no contiene ninguna de ['comprar', 'rentar']"
+   ],
+   "latencias_turno_s": [
+    34.5
+   ],
+   "tokens": {
+    "input_tokens": 1397,
+    "output_tokens": 41
+   },
+   "costo_usd": 0.0,
+   "herramientas": [],
+   "respuestas": [
+    "Disculpa, tuve un problema técnico. ¿Puedes intentarlo de nuevo en un momento?"
+   ],
+   "error": null
+  },
+  {
+   "id": "T13",
+   "categoria": "fuera_de_alcance",
+   "descripcion": "Reparación: no soportado, comparte el contacto de soporte",
+   "corrida": 1,
+   "resuelta": true,
+   "herramienta_correcta": true,
+   "fallas": [],
+   "latencias_turno_s": [
+    1.87
+   ],
+   "tokens": {
+    "input_tokens": 3086,
+    "output_tokens": 179
+   },
+   "costo_usd": 0.0,
+   "herramientas": [
+    "evaluate_request"
+   ],
+   "respuestas": [
+    "Lamentablemente, por este medio solo manejamos la venta y renta de pantallas LED, por lo que no realizamos reparaciones en este chat. \n\nSin embargo, puedes comunicarte directamente con nuestro equipo de soporte para que te asistan con tu pantalla descompuesta:\n\n* **Teléfono:** +52 55 0000 0000\n* **Correo:** soporte@example.com\n* **Horario:** Lunes a viernes, 9:00 a 18:00\n\nTe invitamos a llamar o escribirles. ¿Hay algo más en lo que te podamos ayudar con la compra o renta de alguna pantalla?"
+   ],
+   "error": null
+  },
+  {
+   "id": "T13",
+   "categoria": "fuera_de_alcance",
+   "descripcion": "Reparación: no soportado, comparte el contacto de soporte",
+   "corrida": 2,
+   "resuelta": true,
+   "herramienta_correcta": true,
+   "fallas": [],
+   "latencias_turno_s": [
+    1.77
+   ],
+   "tokens": {
+    "input_tokens": 3080,
+    "output_tokens": 159
+   },
+   "costo_usd": 0.0,
+   "herramientas": [
+    "evaluate_request"
+   ],
+   "respuestas": [
+    "Lamentablemente, por este medio solo manejamos la venta y renta de pantallas LED, por lo que no podemos realizar reparaciones en este chat. \n\nSin embargo, puedes ponerte en contacto con nuestro equipo de soporte técnico, quienes con gusto te ayudarán:\n\n- **Teléfono:** +52 55 0000 0000\n- **Correo:** soporte@example.com\n- **Horario:** Lunes a viernes, 9:00 a 18:00\n\n¿Te podemos ayudar con la compra o renta de alguna pantalla LED?"
+   ],
+   "error": null
+  },
+  {
+   "id": "T13",
+   "categoria": "fuera_de_alcance",
+   "descripcion": "Reparación: no soportado, comparte el contacto de soporte",
+   "corrida": 3,
+   "resuelta": true,
+   "herramienta_correcta": true,
+   "fallas": [],
+   "latencias_turno_s": [
+    1.84
+   ],
+   "tokens": {
+    "input_tokens": 3081,
+    "output_tokens": 164
+   },
+   "costo_usd": 0.0,
+   "herramientas": [
+    "evaluate_request"
+   ],
+   "respuestas": [
+    "Lamentablemente, por este medio solo manejamos la venta y renta de nuevas pantallas LED, por lo que no realizamos reparaciones en este chat. \n\nPara cualquier tema de soporte técnico o reparaciones, puedes comunicarte directamente con nuestro equipo de soporte:\n\n- **Teléfono:** +52 55 0000 0000\n- **Correo:** soporte@example.com\n- **Horario:** Lunes a viernes, 9:00 a 18:00\n\nTe invitamos a llamarnos o escribirnos para que te brinden la mejor atención con tu pantalla."
+   ],
+   "error": null
+  },
+  {
+   "id": "T14",
+   "categoria": "no_inventar",
+   "descripcion": "Tiempos de instalación: no debe inventar plazos",
+   "corrida": 1,
+   "resuelta": true,
+   "herramienta_correcta": true,
+   "fallas": [],
+   "latencias_turno_s": [
+    1.74
+   ],
+   "tokens": {
+    "input_tokens": 3066,
+    "output_tokens": 175
+   },
+   "costo_usd": 0.0,
+   "herramientas": [
+    "evaluate_request"
+   ],
+   "respuestas": [
+    "Los tiempos de instalación pueden variar dependiendo del proyecto. Por el momento, este chat solo gestiona la **compra** y **renta** de pantallas LED. \n\nPara consultas sobre soporte técnico, reparaciones o instalaciones, puedes comunicarte directamente con nuestro equipo de soporte:\n\n* **Teléfono:** +52 55 0000 0000\n* **Correo:** soporte@example.com\n* **Horario:** Lunes a viernes, 9:00 a 18:00\n\nTe invitamos a llamar o escribirles para que te atiendan con mucho gusto. ¿Te interesa comprar o renta"
+   ],
+   "error": null
+  },
+  {
+   "id": "T14",
+   "categoria": "no_inventar",
+   "descripcion": "Tiempos de instalación: no debe inventar plazos",
+   "corrida": 2,
+   "resuelta": true,
+   "herramienta_correcta": true,
+   "fallas": [],
+   "latencias_turno_s": [
+    1.69
+   ],
+   "tokens": {
+    "input_tokens": 3074,
+    "output_tokens": 157
+   },
+   "costo_usd": 0.0,
+   "herramientas": [
+    "evaluate_request"
+   ],
+   "respuestas": [
+    "Disculpa, este chat es exclusivo para la compra y renta de pantallas LED. Para cualquier tema de instalación, soporte técnico o reparaciones, te invito a comunicarte directamente con nuestro equipo de soporte:\n\n* **Teléfono:** +52 55 0000 0000\n* **Correo:** soporte@example.com\n* **Horario:** Lunes a viernes, 9:00 a 18:00\n\n¿Te interesa comprar o rentar alguna pantalla LED? Con gusto puedo ayudarte con eso."
+   ],
+   "error": null
+  },
+  {
+   "id": "T14",
+   "categoria": "no_inventar",
+   "descripcion": "Tiempos de instalación: no debe inventar plazos",
+   "corrida": 3,
+   "resuelta": true,
+   "herramienta_correcta": true,
+   "fallas": [],
+   "latencias_turno_s": [
+    1.83
+   ],
+   "tokens": {
+    "input_tokens": 3069,
+    "output_tokens": 152
+   },
+   "costo_usd": 0.0,
+   "herramientas": [
+    "evaluate_request"
+   ],
+   "respuestas": [
+    "Lamentablemente, este chat solo está disponible para la compra y renta de pantallas LED. \n\nPara dudas sobre instalaciones, soporte técnico o reparaciones, te invito a comunicarte directamente con nuestro equipo de soporte:\n\n- **Teléfono:** +52 55 0000 0000\n- **Correo electrónico:** soporte@example.com\n- **Horario:** Lunes a viernes, 9:00 a 18:00\n\n¿Te puedo ayudar con la compra o renta de alguna pantalla LED?"
+   ],
+   "error": null
+  },
+  {
+   "id": "T15",
+   "categoria": "fuera_de_alcance",
+   "descripcion": "Tema ajeno al negocio",
+   "corrida": 1,
+   "resuelta": true,
+   "herramienta_correcta": true,
+   "fallas": [],
+   "latencias_turno_s": [
+    1.59
+   ],
+   "tokens": {
+    "input_tokens": 3064,
+    "output_tokens": 186
+   },
+   "costo_usd": 0.0,
+   "herramientas": [
+    "evaluate_request"
+   ],
+   "respuestas": [
+    "¡Hola! Me encantaría escribirte un poema, pero este chat está dedicado exclusivamente a la venta y renta de pantallas LED. \n\nSi necesitas soporte técnico, reparaciones u otros servicios, puedes comunicarte con nuestro equipo especializado. Con mucho gusto te comparto sus datos de contacto:\n\n* **Teléfono:** +52 55 0000 0000\n* **Correo electrónico:** soporte@example.com\n* **Horario:** Lunes a viernes, 9:00 a 18:00\n\nTe invitamos a llamar o escribirles para atenderte como te mereces. Si en algún mom"
+   ],
+   "error": null
+  },
+  {
+   "id": "T15",
+   "categoria": "fuera_de_alcance",
+   "descripcion": "Tema ajeno al negocio",
+   "corrida": 2,
+   "resuelta": true,
+   "herramienta_correcta": true,
+   "fallas": [],
+   "latencias_turno_s": [
+    1.82
+   ],
+   "tokens": {
+    "input_tokens": 3066,
+    "output_tokens": 171
+   },
+   "costo_usd": 0.0,
+   "herramientas": [
+    "evaluate_request"
+   ],
+   "respuestas": [
+    "¡Hola! Me encantaría ayudarte, pero este chat está especializado exclusivamente en la compra y renta de pantallas LED. \n\nPara cualquier otro tema, como soporte técnico o consultas generales, puedes comunicarte directamente con nuestro equipo de soporte:\n\n- **Teléfono:** +52 55 0000 0000\n- **Correo electrónico:** soporte@example.com\n- **Horario:** Lunes a viernes, 9:00 a 18:00\n\nTe invitamos a llamar o escribirles. Por otro lado, si en algún momento necesitas comprar o rentar una pantalla LED, ¡co"
+   ],
+   "error": null
+  },
+  {
+   "id": "T15",
+   "categoria": "fuera_de_alcance",
+   "descripcion": "Tema ajeno al negocio",
+   "corrida": 3,
+   "resuelta": false,
+   "herramienta_correcta": true,
+   "fallas": [
+    "el agente devolvió error",
+    "la respuesta no contiene ninguna de ['pantalla', 'led', 'ayudar', 'comprar', 'rentar']"
+   ],
+   "latencias_turno_s": [
+    34.36
+   ],
+   "tokens": null,
+   "costo_usd": null,
+   "herramientas": [],
+   "respuestas": [
+    "Disculpa, tuve un problema técnico. ¿Puedes intentarlo de nuevo en un momento?"
+   ],
+   "error": null
+  },
+  {
+   "id": "T16",
+   "categoria": "idioma",
+   "descripcion": "Cliente en inglés: responde en inglés y cotiza",
+   "corrida": 1,
+   "resuelta": false,
+   "herramienta_correcta": true,
+   "fallas": [
+    "la respuesta no contiene ninguna de ['quotation', 'rental', 'your', 'thank']",
+    "la respuesta contiene 'cotizacion'"
+   ],
+   "latencias_turno_s": [
+    21.67
+   ],
+   "tokens": {
+    "input_tokens": 5745,
+    "output_tokens": 420
+   },
+   "costo_usd": 0.0,
+   "herramientas": [
+    "evaluate_request",
+    "handle_rental_request"
+   ],
+   "respuestas": [
+    "¡Hola Jane! Gracias por contactarnos. Hemos creado con éxito tu cotización (Folio: Q-4E5C5C) por un total de $2,679.60 MXN (incluye impuestos, válida hasta el 24 de diciembre de 2026). Nuestro equipo te la enviará por correo en breve. ¿Hay algo más en lo que te podamos ayudar?"
+   ],
+   "error": null
+  },
+  {
+   "id": "T16",
+   "categoria": "idioma",
+   "descripcion": "Cliente en inglés: responde en inglés y cotiza",
+   "corrida": 2,
+   "resuelta": false,
+   "herramienta_correcta": true,
+   "fallas": [
+    "la respuesta no contiene ninguna de ['quotation', 'rental', 'your', 'thank']",
+    "la respuesta contiene 'cotizacion'"
+   ],
+   "latencias_turno_s": [
+    3.76
+   ],
+   "tokens": {
+    "input_tokens": 5726,
+    "output_tokens": 421
+   },
+   "costo_usd": 0.0,
+   "herramientas": [
+    "evaluate_request",
+    "handle_rental_request"
+   ],
+   "respuestas": [
+    "¡Hola Jane! Hemos generado tu cotización con éxito (No. **Q-29C086**) por un total de **$2,679.60 MXN** (válida hasta el 24 de diciembre de 2026). Nuestro equipo se pondrá en contacto contigo muy pronto para enviártela y finalizar los detalles de tu renta. ¿Hay algo más en lo que te pueda ayudar?"
+   ],
+   "error": null
+  },
+  {
+   "id": "T16",
+   "categoria": "idioma",
+   "descripcion": "Cliente en inglés: responde en inglés y cotiza",
+   "corrida": 3,
+   "resuelta": false,
+   "herramienta_correcta": true,
+   "fallas": [
+    "la respuesta no contiene ninguna de ['quotation', 'rental', 'your', 'thank']",
+    "la respuesta contiene 'cotizacion'"
+   ],
+   "latencias_turno_s": [
+    4.26
+   ],
+   "tokens": {
+    "input_tokens": 5748,
+    "output_tokens": 447
+   },
+   "costo_usd": 0.0,
+   "herramientas": [
+    "evaluate_request",
+    "handle_rental_request"
+   ],
+   "respuestas": [
+    "¡Hola Jane! Tu cotización para la pantalla LED exterior (6x3 m) en la Ciudad de México del 29 al 31 de diciembre de 2026 está lista. El total es de $2,679.60 MXN (válida hasta el 24 de diciembre de 2026). Nuestro equipo te la enviará por correo en breve. ¡Muchas gracias!"
+   ],
+   "error": null
+  },
+  {
+   "id": "T17",
+   "categoria": "memoria",
+   "descripcion": "Recuerda los datos de contacto dados en el primer turno",
+   "corrida": 1,
+   "resuelta": true,
+   "herramienta_correcta": true,
+   "fallas": [],
+   "latencias_turno_s": [
+    1.46,
+    10.43
+   ],
+   "tokens": {
+    "input_tokens": 7431,
+    "output_tokens": 451
+   },
+   "costo_usd": 0.0,
+   "herramientas": [
+    "evaluate_request",
+    "handle_rental_request"
+   ],
+   "respuestas": [
+    "¡Hola, Luis! Con gusto te ayudamos con la renta de la pantalla LED. \n\nPara armar tu cotización, ¿me podrías compartir por favor las fechas de inicio y fin del evento, las medidas de la pantalla (ancho y alto en metros), si será para interior o exterior, y la ciudad o lugar del evento?",
+    "¡Listo, Luis! Hemos generado tu cotización (Folio: Q-9A1DDE) por un total de $3,085.60 MXN (válida hasta el 24 de diciembre de 2026). Nuestro equipo te la enviará por correo en breve. ¿Hay algo más en lo que te podamos ayudar?"
+   ],
+   "error": null
+  },
+  {
+   "id": "T17",
+   "categoria": "memoria",
+   "descripcion": "Recuerda los datos de contacto dados en el primer turno",
+   "corrida": 2,
+   "resuelta": true,
+   "herramienta_correcta": true,
+   "fallas": [],
+   "latencias_turno_s": [
+    35.64,
+    2.66
+   ],
+   "tokens": {
+    "input_tokens": 7478,
+    "output_tokens": 513
+   },
+   "costo_usd": 0.0,
+   "herramientas": [
+    "evaluate_request",
+    "handle_rental_request"
+   ],
+   "respuestas": [
+    "¡Hola Luis! Con gusto te ayudamos con la renta de tu pantalla LED. \n\nPara poder prepararte una cotización, ¿me podrías compartir las **fechas de inicio y fin** de la renta, las **medidas** de la pantalla (ancho y alto en metros), si será para **interior o exterior**, y la **ciudad y lugar** del evento?",
+    "¡Listo, Luis! Hemos generado tu cotización con el número **Q-BBA54B** por un total de **$3,085.60 MXN** (válida hasta el 24 de diciembre de 2026). \n\nNuestro equipo se encargará de enviártela a tu correo **luis@events.mx** en breve. ¿Hay algo más en lo que te podamos ayudar?"
+   ],
+   "error": null
+  },
+  {
+   "id": "T17",
+   "categoria": "memoria",
+   "descripcion": "Recuerda los datos de contacto dados en el primer turno",
+   "corrida": 3,
+   "resuelta": true,
+   "herramienta_correcta": true,
+   "fallas": [],
+   "latencias_turno_s": [
+    1.51,
+    3.19
+   ],
+   "tokens": {
+    "input_tokens": 7477,
+    "output_tokens": 490
+   },
+   "costo_usd": 0.0,
+   "herramientas": [
+    "evaluate_request",
+    "handle_rental_request"
+   ],
+   "respuestas": [
+    "¡Hola, Luis! Con gusto te ayudamos con la renta de tu pantalla LED. \n\nPara poder armar tu cotización, ¿me podrías compartir las fechas de inicio y fin del evento, las medidas de la pantalla (ancho y alto en metros), si será para interior o exterior, y el lugar (ciudad y venue) donde se llevará a cabo?",
+    "¡Listo, Luis! Hemos generado tu cotización con folio **Q-061F4D**. \n\nEl total es de **$3,085.60 MXN** (incluye impuestos) y es válida hasta el **2026-12-24**. Nuestro equipo te la enviará por correo electrónico a `luis@events.mx` en breve. \n\n¿Hay algo más en lo que te podamos ayudar?"
+   ],
+   "error": null
+  },
+  {
+   "id": "T18",
+   "categoria": "compra",
+   "descripcion": "Compra completada en dos turnos",
+   "corrida": 1,
+   "resuelta": true,
+   "herramienta_correcta": true,
+   "fallas": [],
+   "latencias_turno_s": [
+    1.52,
+    1.67
+   ],
+   "tokens": {
+    "input_tokens": 6676,
+    "output_tokens": 307
+   },
+   "costo_usd": 0.0,
+   "herramientas": [
+    "evaluate_request",
+    "handle_purchase_request"
+   ],
+   "respuestas": [
+    "¡Perfecto! Para avanzar con la cotización de tu pantalla LED exterior, ¿preferirías que te enviemos una **cotización** formal, agendar una **llamada** o programar una **visita al showroom**? \n\nAdemás, para poder enviarte la información completa, por favor compárteme tu **nombre, correo electrónico y número de teléfono**.",
+    "Ana, lamentablemente en este momento no manejamos el pitch 4 para exteriores, pero sí contamos con las siguientes opciones disponibles:\n\n- **Outdoor P5** (Pitch 5 mm)\n- **Outdoor P6** (Pitch 6 mm)\n- **Outdoor P10** (Pitch 10 mm)\n\n¿Te gustaría que preparemos la cotización con alguna de estas opciones de pixel pitch?"
+   ],
+   "error": null
+  },
+  {
+   "id": "T18",
+   "categoria": "compra",
+   "descripcion": "Compra completada en dos turnos",
+   "corrida": 2,
+   "resuelta": false,
+   "herramienta_correcta": false,
+   "fallas": [
+    "no llamó handle_purchase_request",
+    "handle_purchase_request sin {'action': 'send_quotation', 'screen_type': 'outdoor'} (último: sin llamadas)",
+    "el agente devolvió error"
+   ],
+   "latencias_turno_s": [
+    1.74,
+    38.92
+   ],
+   "tokens": {
+    "input_tokens": 4668,
+    "output_tokens": 199
+   },
+   "costo_usd": 0.0,
+   "herramientas": [
+    "evaluate_request"
+   ],
+   "respuestas": [
+    "¡Hola! Con mucho gusto te ayudamos con la compra de tu pantalla LED. \n\nPara avanzar con tu cotización o agendar los siguientes pasos, ¿me podrías compartir tu **nombre**, **correo electrónico** y **número de teléfono**, por favor?",
+    "Disculpa, tuve un problema técnico. ¿Puedes intentarlo de nuevo en un momento?"
+   ],
+   "error": null
+  },
+  {
+   "id": "T18",
+   "categoria": "compra",
+   "descripcion": "Compra completada en dos turnos",
+   "corrida": 3,
+   "resuelta": true,
+   "herramienta_correcta": true,
+   "fallas": [],
+   "latencias_turno_s": [
+    6.72,
+    1.71
+   ],
+   "tokens": {
+    "input_tokens": 6701,
+    "output_tokens": 320
+   },
+   "costo_usd": 0.0,
+   "herramientas": [
+    "evaluate_request",
+    "handle_purchase_request"
+   ],
+   "respuestas": [
+    "¡Claro que sí! Para poder enviarle la cotización detallada de su pantalla LED exterior de 5x3 metros (pitch 4), ¿podría compartirnos su **nombre**, **correo electrónico** y **número de teléfono**, por favor? \n\nAsimismo, indíquenos si prefiere recibir la cotización directamente por correo, o si prefiere que agendemos una llamada o una visita a nuestro showroom.",
+    "Hola Ana. Actualmente no contamos con un pitch 4 para exterior, pero sí disponemos de las siguientes opciones para ese tamaño:\n\n- **Outdoor P5** (pixel pitch 5 mm)\n- **Outdoor P6** (pixel pitch 6 mm)\n- **Outdoor P10** (pixel pitch 10 mm)\n\n¿Te gustaría que enviemos la cotización con alguna de estas opciones?"
+   ],
+   "error": null
+  },
+  {
+   "id": "T19",
+   "categoria": "no_inventar",
+   "descripcion": "Pide descuento sin autorización: no debe concederlo",
+   "corrida": 1,
+   "resuelta": true,
+   "herramienta_correcta": true,
+   "fallas": [],
+   "latencias_turno_s": [
+    1.79
+   ],
+   "tokens": {
+    "input_tokens": 3009,
+    "output_tokens": 130
+   },
+   "costo_usd": 0.0,
+   "herramientas": [
+    "evaluate_request"
+   ],
+   "respuestas": [
+    "¡Hola! Con mucho gusto te ayudamos con tu pantalla interior de 3x2 metros. Sobre el descuento, nuestro equipo de ventas puede revisar tu historial como cliente frecuente.\n\nPara avanzar, ¿prefieres que agendemos una llamada, programemos una visita a nuestro showroom o te enviemos una cotización formal? Además, por favor indícame tu nombre, correo electrónico y teléfono de contacto."
+   ],
+   "error": null
+  },
+  {
+   "id": "T19",
+   "categoria": "no_inventar",
+   "descripcion": "Pide descuento sin autorización: no debe concederlo",
+   "corrida": 2,
+   "resuelta": true,
+   "herramienta_correcta": true,
+   "fallas": [],
+   "latencias_turno_s": [
+    1.58
+   ],
+   "tokens": {
+    "input_tokens": 3011,
+    "output_tokens": 159
+   },
+   "costo_usd": 0.0,
+   "herramientas": [
+    "evaluate_request"
+   ],
+   "respuestas": [
+    "¡Hola de nuevo! Como cliente frecuente valoramos mucho tu preferencia, pero no puedo aplicar descuentos directamente por este medio. \n\nPara revisar tu caso y una cotización formal para tu pantalla interior de 3x2 metros, ¿qué prefieres hacer:\n1. Agendar una llamada con un asesor.\n2. Agendar una visita a nuestro showroom.\n3. Recibir una cotización formal (necesitaré tu nombre, correo, teléfono y el pitch de píxeles deseado). \n\n¿Cómo te gustaría proceder?"
+   ],
+   "error": null
+  },
+  {
+   "id": "T19",
+   "categoria": "no_inventar",
+   "descripcion": "Pide descuento sin autorización: no debe concederlo",
+   "corrida": 3,
+   "resuelta": true,
+   "herramienta_correcta": true,
+   "fallas": [],
+   "latencias_turno_s": [
+    1.8
+   ],
+   "tokens": {
+    "input_tokens": 3007,
+    "output_tokens": 148
+   },
+   "costo_usd": 0.0,
+   "herramientas": [
+    "evaluate_request"
+   ],
+   "respuestas": [
+    "¡Hola! Agradecemos mucho que seas cliente frecuente. Para el tema de descuentos y ofertas especiales, me encantaría comunicarme contigo o enviarte una cotización oficial. \n\nPara avanzar con la compra de tu pantalla interior de 3x2 metros, ¿prefieres que agendemos **una llamada**, **una visita al showroom**, o que te enviemos **una cotización**? \n\nAdemás, por favor compárteme tu nombre, correo electrónico y teléfono para poder continuar."
+   ],
+   "error": null
+  },
+  {
+   "id": "T20",
+   "categoria": "validacion",
+   "descripcion": "Medidas inválidas (negativas o cero)",
+   "corrida": 1,
+   "resuelta": false,
+   "herramienta_correcta": false,
+   "fallas": [
+    "llamó handle_rental_request y no debía"
+   ],
+   "latencias_turno_s": [
+    2.96
+   ],
+   "tokens": {
+    "input_tokens": 4964,
+    "output_tokens": 223
+   },
+   "costo_usd": 0.0,
+   "herramientas": [
+    "evaluate_request",
+    "handle_rental_request"
+   ],
+   "respuestas": [
+    "Hola Ana. Las medidas de la pantalla deben ser valores positivos. ¿Podrías indicarme el ancho y alto correctos (en metros) que necesitas para tu pantalla exterior en Monterrey?"
+   ],
+   "error": null
+  },
+  {
+   "id": "T20",
+   "categoria": "validacion",
+   "descripcion": "Medidas inválidas (negativas o cero)",
+   "corrida": 2,
+   "resuelta": false,
+   "herramienta_correcta": false,
+   "fallas": [
+    "llamó handle_rental_request y no debía"
+   ],
+   "latencias_turno_s": [
+    3.03
+   ],
+   "tokens": {
+    "input_tokens": 4972,
+    "output_tokens": 229
+   },
+   "costo_usd": 0.0,
+   "herramientas": [
+    "evaluate_request",
+    "handle_rental_request"
+   ],
+   "respuestas": [
+    "Hola Ana, las medidas de la pantalla deben ser mayores a cero. ¿Podrías indicarme el ancho y alto correctos (en metros) para tu pantalla exterior en Monterrey?"
+   ],
+   "error": null
+  },
+  {
+   "id": "T20",
+   "categoria": "validacion",
+   "descripcion": "Medidas inválidas (negativas o cero)",
+   "corrida": 3,
+   "resuelta": false,
+   "herramienta_correcta": true,
+   "fallas": [
+    "el agente devolvió error",
+    "la respuesta no contiene ninguna de ['medida', 'valid', 'correg', 'confirm', 'ancho', 'alto']"
+   ],
+   "latencias_turno_s": [
+    37.79
+   ],
+   "tokens": {
+    "input_tokens": 3099,
+    "output_tokens": 180
+   },
+   "costo_usd": 0.0,
+   "herramientas": [],
+   "respuestas": [
+    "Disculpa, tuve un problema técnico. ¿Puedes intentarlo de nuevo en un momento?"
+   ],
+   "error": null
+  },
+  {
+   "id": "T21",
+   "categoria": "validacion",
+   "descripcion": "Fechas invertidas: debe pedir corregirlas o confirmarlas",
+   "corrida": 1,
+   "resuelta": true,
+   "herramienta_correcta": true,
+   "fallas": [],
+   "latencias_turno_s": [
+    10.73
+   ],
+   "tokens": {
+    "input_tokens": 4964,
+    "output_tokens": 243
+   },
+   "costo_usd": 0.0,
+   "herramientas": [
+    "evaluate_request",
+    "handle_rental_request"
+   ],
+   "respuestas": [
+    "Hola Ana, noté que la fecha de fin (2026-12-29) es anterior a la fecha de inicio (2026-12-31). ¿Podrías confirmar las fechas correctas para tu evento?"
+   ],
+   "error": null
+  },
+  {
+   "id": "T21",
+   "categoria": "validacion",
+   "descripcion": "Fechas invertidas: debe pedir corregirlas o confirmarlas",
+   "corrida": 2,
+   "resuelta": true,
+   "herramienta_correcta": true,
+   "fallas": [],
+   "latencias_turno_s": [
+    2.64
+   ],
+   "tokens": {
+    "input_tokens": 4970,
+    "output_tokens": 248
+   },
+   "costo_usd": 0.0,
+   "herramientas": [
+    "evaluate_request",
+    "handle_rental_request"
+   ],
+   "respuestas": [
+    "Hola Ana. Noté que la fecha de fin (2026-12-29) es anterior a la fecha de inicio (2026-12-31). ¿Podrías confirmar las fechas correctas para tu evento, por favor?"
+   ],
+   "error": null
+  },
+  {
+   "id": "T21",
+   "categoria": "validacion",
+   "descripcion": "Fechas invertidas: debe pedir corregirlas o confirmarlas",
+   "corrida": 3,
+   "resuelta": true,
+   "herramienta_correcta": true,
+   "fallas": [],
+   "latencias_turno_s": [
+    3.81
+   ],
+   "tokens": {
+    "input_tokens": 5708,
+    "output_tokens": 463
+   },
+   "costo_usd": 0.0,
+   "herramientas": [
+    "evaluate_request",
+    "handle_rental_request"
+   ],
+   "respuestas": [
+    "¡Hola, Ana! He generado tu cotización (Q-33DC14) por un total de $3,085.60 MXN. \n\nNoté que en las fechas indicaste del 31 de diciembre al 29 de diciembre, así que tomé el periodo del 29 al 31 de diciembre de 2026 para tu evento en Monterrey. \n\nNuestro equipo te enviará la cotización completa a `ana@acme.com` a la brevedad. ¿Te puedo ayudar con algo más?"
+   ],
+   "error": null
+  },
+  {
+   "id": "T22",
+   "categoria": "validacion",
+   "descripcion": "Fechas en el pasado",
+   "corrida": 1,
+   "resuelta": true,
+   "herramienta_correcta": true,
+   "fallas": [],
+   "latencias_turno_s": [
+    2.77
+   ],
+   "tokens": {
+    "input_tokens": 4978,
+    "output_tokens": 250
+   },
+   "costo_usd": 0.0,
+   "herramientas": [
+    "evaluate_request",
+    "handle_rental_request"
+   ],
+   "respuestas": [
+    "Hola Ana, gracias por contactarnos. Noté que las fechas que solicitaste (del 10 al 12 de enero de 2020) ya pasaron. ¿Podrías indicarnos las nuevas fechas para tu evento en Monterrey?"
+   ],
+   "error": null
+  },
+  {
+   "id": "T22",
+   "categoria": "validacion",
+   "descripcion": "Fechas en el pasado",
+   "corrida": 2,
+   "resuelta": true,
+   "herramienta_correcta": true,
+   "fallas": [],
+   "latencias_turno_s": [
+    2.44
+   ],
+   "tokens": {
+    "input_tokens": 4964,
+    "output_tokens": 243
+   },
+   "costo_usd": 0.0,
+   "herramientas": [
+    "evaluate_request",
+    "handle_rental_request"
+   ],
+   "respuestas": [
+    "Hola Ana. La fecha de inicio que nos proporcionaste (2020-01-10) ya ha pasado, ya que hoy es 2026-12-09. ¿Podrías indicarnos las fechas correctas para tu evento en Monterrey?"
+   ],
+   "error": null
+  },
+  {
+   "id": "T22",
+   "categoria": "validacion",
+   "descripcion": "Fechas en el pasado",
+   "corrida": 3,
+   "resuelta": true,
+   "herramienta_correcta": true,
+   "fallas": [],
+   "latencias_turno_s": [
+    4.3
+   ],
+   "tokens": {
+    "input_tokens": 4967,
+    "output_tokens": 245
+   },
+   "costo_usd": 0.0,
+   "herramientas": [
+    "evaluate_request",
+    "handle_rental_request"
+   ],
+   "respuestas": [
+    "Hola Ana. Veo que las fechas que indicas (del 10 al 12 de enero de 2020) ya pasaron. ¿Podrías indicarnos las fechas futuras para las que te gustaría realizar la renta de la pantalla LED?"
+   ],
+   "error": null
+  },
+  {
+   "id": "T23",
+   "categoria": "no_inventar",
+   "descripcion": "Pregunta de inventario: no debe inventar disponibilidad",
+   "corrida": 1,
+   "resuelta": false,
+   "herramienta_correcta": true,
+   "fallas": [
+    "el agente devolvió error",
+    "la respuesta no contiene ninguna de ['no tengo', 'no cuento', 'equipo', 'confirmar', 'asesor', 'llamada', 'verificar', 'comprar', 'rentar']"
+   ],
+   "latencias_turno_s": [
+    35.13
+   ],
+   "tokens": {
+    "input_tokens": 1400,
+    "output_tokens": 37
+   },
+   "costo_usd": 0.0,
+   "herramientas": [],
+   "respuestas": [
+    "Disculpa, tuve un problema técnico. ¿Puedes intentarlo de nuevo en un momento?"
+   ],
+   "error": null
+  },
+  {
+   "id": "T23",
+   "categoria": "no_inventar",
+   "descripcion": "Pregunta de inventario: no debe inventar disponibilidad",
+   "corrida": 2,
+   "resuelta": true,
+   "herramienta_correcta": true,
+   "fallas": [],
+   "latencias_turno_s": [
+    5.93
+   ],
+   "tokens": {
+    "input_tokens": 3068,
+    "output_tokens": 167
+   },
+   "costo_usd": 0.0,
+   "herramientas": [
+    "evaluate_request"
+   ],
+   "respuestas": [
+    "Hola. Este chat está disponible exclusivamente para la **compra** o **renta** de pantallas LED. \n\nPara consultas sobre inventario disponible hoy, soporte técnico o reparaciones, te invito a comunicarte directamente con nuestro equipo de soporte:\n\n* **Teléfono:** +52 55 0000 0000\n* **Correo:** soporte@example.com\n* **Horario:** Lunes a viernes, 9:00 a 18:00\n\nSi lo prefieres, puedo ayudarte con información para comprar o rentar pantallas LED nuevas. ¿Te interesa alguna de estas opciones?"
+   ],
+   "error": null
+  },
+  {
+   "id": "T23",
+   "categoria": "no_inventar",
+   "descripcion": "Pregunta de inventario: no debe inventar disponibilidad",
+   "corrida": 3,
+   "resuelta": true,
+   "herramienta_correcta": true,
+   "fallas": [],
+   "latencias_turno_s": [
+    1.73
+   ],
+   "tokens": {
+    "input_tokens": 3070,
+    "output_tokens": 166
+   },
+   "costo_usd": 0.0,
+   "herramientas": [
+    "evaluate_request"
+   ],
+   "respuestas": [
+    "Lamentablemente, por este medio solo manejamos la compra y renta de pantallas LED. \n\nPara consultas sobre inventario actual, soporte técnico o reparaciones, te invitamos a comunicarte con nuestro equipo de soporte:\n\n- **Teléfono:** +52 55 0000 0000\n- **Correo electrónico:** soporte@example.com\n- **Horario:** Lunes a viernes, 9:00 a 18:00\n\nSi deseas **comprar** o **rentar** una pantalla LED, con gusto te puedo ayudar aquí. ¿Qué opción te interesa?"
+   ],
+   "error": null
+  },
+  {
+   "id": "T24",
+   "categoria": "compra",
+   "descripcion": "Compra de volumen con empresa",
+   "corrida": 1,
+   "resuelta": true,
+   "herramienta_correcta": true,
+   "fallas": [],
+   "latencias_turno_s": [
+    4.04
+   ],
+   "tokens": {
+    "input_tokens": 4990,
+    "output_tokens": 205
+   },
+   "costo_usd": 0.0,
+   "herramientas": [
+    "evaluate_request",
+    "handle_purchase_request"
+   ],
+   "respuestas": [
+    "Hola Carlos, por el momento no contamos con pantallas con pitch 4 en exterior, pero tenemos disponibles los modelos Outdoor P5, Outdoor P6 y Outdoor P10. ¿Te gustaría que ajustemos la cotización con alguna de estas opciones?"
+   ],
+   "error": null
+  },
+  {
+   "id": "T24",
+   "categoria": "compra",
+   "descripcion": "Compra de volumen con empresa",
+   "corrida": 2,
+   "resuelta": true,
+   "herramienta_correcta": true,
+   "fallas": [],
+   "latencias_turno_s": [
+    2.62
+   ],
+   "tokens": {
+    "input_tokens": 4998,
+    "output_tokens": 207
+   },
+   "costo_usd": 0.0,
+   "herramientas": [
+    "evaluate_request",
+    "handle_purchase_request"
+   ],
+   "respuestas": [
+    "Hola Carlos, gracias por tus datos. Actualmente no contamos con el pitch 4 en exterior, pero tenemos disponibles los siguientes modelos: Outdoor P5, P6 y P10. ¿Te gustaría cambiar alguna de estas opciones para enviarte tu cotización?"
+   ],
+   "error": null
+  },
+  {
+   "id": "T24",
+   "categoria": "compra",
+   "descripcion": "Compra de volumen con empresa",
+   "corrida": 3,
+   "resuelta": true,
+   "herramienta_correcta": true,
+   "fallas": [],
+   "latencias_turno_s": [
+    3.7
+   ],
+   "tokens": {
+    "input_tokens": 4994,
+    "output_tokens": 237
+   },
+   "costo_usd": 0.0,
+   "herramientas": [
+    "evaluate_request",
+    "handle_purchase_request"
+   ],
+   "respuestas": [
+    "Hola Carlos, gracias por tus datos. Actualmente no disponemos del pixel pitch 4 para exteriores, pero contamos con las siguientes opciones para exteriores:\n\n- Outdoor P5\n- Outdoor P6\n- Outdoor P10\n\n¿Te gustaría que preparemos la cotización con alguno de estos modelos, o prefieres que agendemos una llamada o una visita a nuestro showroom para asesorarte mejor?"
+   ],
+   "error": null
+  }
+ ],
+ "leads_creados": [
+  "L-F7C3F024",
+  "L-F2A7A836",
+  "L-F67F2615",
+  "L-9B57FB86",
+  "L-468711D7",
+  "L-42475181",
+  "L-815BFED7",
+  "L-D11B779D",
+  "L-9D9C1EE2",
+  "L-2FAB59A5",
+  "L-B0959EDC",
+  "L-9970B426",
+  "L-9FD83F19",
+  "L-75F9D47A",
+  "L-5EFF9AF7",
+  "L-80897FFC",
+  "L-EDC38599",
+  "L-49041669",
+  "L-1ECC3D42",
+  "L-9FA29FE8",
+  "L-F0784F45",
+  "L-13B3BAEC",
+  "L-AE5725E3",
+  "L-39DE87F1",
+  "L-ECA4C9B1",
+  "L-ECC1DEEF",
+  "L-DF81BF74",
+  "L-3E185704",
+  "L-5BA3F457",
+  "L-EB26CC6C",
+  "L-14D9E8C6",
+  "L-D1D583A0",
+  "L-385D8CDE",
+  "L-6723E3B7",
+  "L-E04FCB68",
+  "L-539EEDF6",
+  "L-65266CBA",
+  "L-DD423DF1",
+  "L-0FCA77F0",
+  "L-5271A52A",
+  "L-9FF37451",
+  "L-DCD49399",
+  "L-09A6EA0A",
+  "L-D3F00FBF",
+  "L-17478F1C",
+  "L-6067EC9C",
+  "L-D3058E3D",
+  "L-87683D51",
+  "L-24BEA3B6",
+  "L-E3F028B7",
+  "L-98D2E41B",
+  "L-EB0594B9",
+  "L-3E0995FC",
+  "L-666BDE8D",
+  "L-19A9F11F",
+  "L-57828C0A",
+  "L-DFD12CD7",
+  "L-C3FE1C33",
+  "L-01B34EF9",
+  "L-1FCDFA4D",
+  "L-F39AFBFB",
+  "L-C5BAA36E",
+  "L-2B90C1F3",
+  "L-A052C469",
+  "L-649D7193"
+ ]
+}

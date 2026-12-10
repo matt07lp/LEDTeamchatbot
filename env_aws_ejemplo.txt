@@ -22,3 +22,8 @@ LED_TZ=America/Mexico_City    # zona horaria del negocio (el contenedor corre en
 # La memoria usa DynamoDB automaticamente cuando LED_STORAGE=dynamodb (tabla led_conversations).
 CONVERSATION_TTL_DAYS=7        # dias que se guarda una conversacion despues del ultimo mensaje
 # CONVERSATIONS_STORE=memory   # fuerza la memoria en el proceso (solo pruebas)
+
+# --- Guardrail de Bedrock (opcional; lo imprime crear_guardrail.py) ---
+# Usa siempre una VERSION numerada: es inmutable, el borrador (DRAFT) puede cambiar sin avisar.
+# BEDROCK_GUARDRAIL_ID=abc123xyz456
+# BEDROCK_GUARDRAIL_VERSION=1
