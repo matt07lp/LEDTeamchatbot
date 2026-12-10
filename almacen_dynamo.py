@@ -195,6 +195,19 @@ def borrar_conversacion(session_id: str) -> None:
     _t("conversations").delete_item(Key={"session_id": session_id})
 
 
+def contar_uso(clave: str, segundos_ttl: int = 7200) -> int:
+    """Atomic counter (used to cap requests per hour on the public web endpoint).
+    Returns the new count. The item expires by itself thanks to the table's TTL."""
+    import time
+    r = _t("conversations").update_item(
+        Key={"session_id": clave},
+        UpdateExpression="ADD hits :uno SET #t = :ttl",
+        ExpressionAttributeNames={"#t": "ttl"},
+        ExpressionAttributeValues={":uno": 1, ":ttl": int(time.time()) + segundos_ttl},
+        ReturnValues="UPDATED_NEW")
+    return int(de_dynamo(r["Attributes"])["hits"])
+
+
 # --- table creation (cargar_dynamodb.py / tests with DynamoDB Local) -------------------------
 def crear_tablas() -> list[str]:
     db, creadas = _db(), []
